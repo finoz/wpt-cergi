@@ -1,0 +1,115 @@
+{
+  "famiglie": [
+    { "slug": "buste",      "title": "Buste" },
+    { "slug": "copriabiti", "title": "Copriabiti" },
+    { "slug": "bobine",     "title": "Bobine" },
+    { "slug": "accessori",  "title": "Accessori" }
+  ],
+
+  "finiture": [
+    { "slug": "fori-areazione",       "title": "Fori areazione" },
+    { "slug": "fustella-a-fagiolo",   "title": "Fustella a fagiolo" },
+    { "slug": "fustella-euro",        "title": "Fustella euro" },
+    { "slug": "gancio",               "title": "Gancio" },
+    { "slug": "pretaglio",            "title": "Pretaglio" },
+    { "slug": "soffietto",            "title": "Soffietto" },
+    { "slug": "microforatura",        "title": "Microforatura" },
+    { "slug": "refilatura",           "title": "Refilatura" },
+    { "slug": "additivo-anti-uv",     "title": "Additivo anti-UV" },
+    { "slug": "additivo-opacizzante", "title": "Additivo opacizzante" }
+  ],
+
+  "stampa": [
+    { "slug": "fino-a-4-colori-pantone", "title": "Fino a 4 colori Pantone" }
+  ],
+
+  "certificazioni": [
+    { "slug": "csi",        "title": "CSI" },
+    { "slug": "ok-compost", "title": "OK Compost" }
+  ],
+
+  "materiali": [
+    { "slug": "biobased",         "title": "Biobased" },
+    { "slug": "riciclato",        "title": "Riciclato" },
+    { "slug": "biocompostabile",  "title": "Biocompostabile" },
+    { "slug": "vergine",          "title": "Vergine" },
+    { "slug": "resine-biologiche","title": "Resine biologiche" }
+  ],
+
+  "settori": [
+    { "slug": "moda",         "title": "Moda" },
+    { "slug": "utensileria",  "title": "Utensileria e Aftermarket" },
+    { "slug": "promozionale", "title": "Promozionale" },
+    { "slug": "imballaggio",  "title": "Imballaggio" }
+  ],
+
+  "default_per_famiglia": {
+    "buste": {
+      "finiture": [ "fori-areazione", "fustella-a-fagiolo", "fustella-euro", "gancio", "pretaglio", "soffietto" ],
+      "materiali": "*",
+      "stampa": "*",
+      "certificazioni": "*"
+    },
+    "copriabiti": {
+      "finiture": [],
+      "materiali": "*",
+      "stampa": "*",
+      "certificazioni": "*"
+    }
+  },
+
+  "prodotti": [
+    { "slug": "busta-a-bocca-aperta", "title": "Busta a bocca aperta", "famiglia": "buste",
+      "settori": [ "moda", "promozionale", "imballaggio" ] },
+    { "slug": "busta-con-zip", "title": "Busta con zip", "famiglia": "buste",
+      "settori": [ "moda", "utensileria", "promozionale" ] },
+    { "slug": "busta-con-cursore", "title": "Busta con cursore", "famiglia": "buste",
+      "settori": [ "moda", "promozionale" ] },
+    { "slug": "busta-con-cerniera-maxi", "title": "Busta con cerniera maxi o maniglia", "famiglia": "buste",
+      "settori": [ "utensileria" ] },
+    { "slug": "busta-con-patella", "title": "Busta con patella", "famiglia": "buste",
+      "settori": [ "moda" ] },
+    { "slug": "busta-con-patella-rivoltata-e-soffietto", "title": "Busta con patella rivoltata e soffietto", "famiglia": "buste",
+      "settori": [ "moda" ] },
+    { "slug": "busta-con-saldatura-longitudinale-e-foro-euro", "title": "Busta con saldatura longitudinale e foro euro", "famiglia": "buste",
+      "settori": [ "utensileria", "promozionale" ] },
+    { "slug": "busta-con-gancio-o-maniglia", "title": "Busta con gancio o maniglia", "famiglia": "buste",
+      "settori": [ "promozionale" ] },
+    { "slug": "busta-con-gancio-doppio", "title": "Busta con gancio doppio", "famiglia": "buste",
+      "settori": [ "utensileria" ] },
+    { "slug": "busta-copri-pioggia", "title": "Busta copri pioggia", "famiglia": "buste",
+      "settori": [ "moda", "promozionale" ] },
+
+    { "slug": "copriabito-sagomato", "title": "Copriabito sagomato", "famiglia": "copriabiti",
+      "settori": [ "moda" ] },
+    { "slug": "copriabito-taglio-dritto", "title": "Copriabito taglio dritto", "famiglia": "copriabiti",
+      "settori": [ "moda" ] }
+  ],
+
+  "home": "home",
+
+  "pagine": [
+    { "slug": "home",                          "title": "Home" },
+    { "slug": "chi-siamo",                     "title": "Chi siamo",                       "template": "page-editorial" },
+    { "slug": "sostenibilita-e-certificazioni","title": "Sostenibilità e certificazioni",  "template": "page-editorial", "parent": "chi-siamo" },
+    { "slug": "produzione",                    "title": "Produzione",                      "template": "page-editorial" },
+    { "slug": "contatti",                      "title": "Contatti",                        "template": "page-editorial" }
+  ],
+
+  "menu": {
+    "nome": "Principale",
+    "location": "primary",
+    "voci": [
+      { "titolo": "Chi siamo", "pagina": "chi-siamo" },
+      { "titolo": "Prodotti",  "archivio": "prodotto", "figli": [
+        { "titolo": "Buste",      "famiglia": "buste" },
+        { "titolo": "Copriabiti", "famiglia": "copriabiti" },
+        { "titolo": "Bobine",     "famiglia": "bobine" },
+        { "titolo": "Accessori",  "famiglia": "accessori" }
+      ] },
+      { "titolo": "Materiali",  "archivio": "materiale" },
+      { "titolo": "Produzione", "pagina": "produzione" },
+      { "titolo": "Contatti",   "pagina": "contatti" }
+    ]
+  }
+}

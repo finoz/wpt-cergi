@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/queries.php';
+require_once __DIR__ . '/seed.php'; // strumento dati di esempio, non esiste in produzione
 
 add_action( 'init', function () {
 	foreach ( ficus_data_configs( 'post-types' ) as $slug => $config ) {

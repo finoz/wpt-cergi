@@ -46,6 +46,16 @@ Le funzioni leggono il post meta direttamente: i template non dipendono da ACF.
 L'icona di un termine o di un post si ricava dallo slug: `ficus_icon( 'finiture/' . $term->slug )`.
 Nessun campo in admin. Vedi `assets/icons/README.md`.
 
+## Dati di esempio
+
+**Strumenti > Dati di esempio Cergi** importa `seed/cergi.json`: famiglie, finiture, stampa, certificazioni,
+materiali, settori, 12 prodotti (10 buste e 2 copriabiti), pagine e menu principale. Le relazioni
+prodotto-settori seguono la mappatura confermata da Cergi (Notion, aggiornamento del 6 ottobre).
+I testi sono segnaposto e non ci sono immagini.
+
+Si puo rilanciare: cio che esiste gia non viene toccato, a meno di spuntare "Aggiorna". Lo strumento
+non esiste quando `WP_ENVIRONMENT_TYPE` e `production`. Per aggiungere o cambiare dati si modifica il JSON.
+
 ## Aggiungere un tipo di dato
 
 **Tassonomia**: nuovo file `taxonomies/{slug}.php`
