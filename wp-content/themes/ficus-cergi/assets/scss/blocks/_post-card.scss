@@ -1,0 +1,72 @@
+// Card (articolo, prodotto, settore, materiale) - base neutra.
+// Verticale: immagine 4:3 -> categoria -> titolo -> excerpt.
+// Markup: template archivio (query loop) e parts/post-card.php.
+// Stili tipografici: Type/Label, Type/Card title, Type/Small del Figma.
+
+@use '../typography' as t;
+
+.post-card {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	width: 100%;
+	height: 100%;
+
+	> * { margin: 0; }
+
+	.wp-block-post-terms,
+	.wp-block-post-date {
+		@include t.label;
+		margin: 0;
+	}
+
+	.wp-block-post-terms {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		[class*="separator"] { display: none; }
+
+		a {
+			text-decoration: none;
+			pointer-events: none;
+		}
+	}
+
+	.wp-block-post-featured-image {
+		margin: 0;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transition: transform 400ms ease;
+		}
+	}
+	&:hover .wp-block-post-featured-image img { transform: scale(1.03); }
+
+	&__body {
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+	}
+
+	.wp-block-post-title,
+	.post-card__title {
+		@include t.card-title;
+		margin: 0;
+		a {
+			text-decoration: none;
+			color: inherit;
+			&:hover { text-decoration: underline; }
+		}
+	}
+
+	.post-card__excerpt,
+	.wp-block-post-excerpt {
+		@include t.small;
+		margin: 0;
+		color: var(--wp--preset--color--grey-600);
+	}
+}

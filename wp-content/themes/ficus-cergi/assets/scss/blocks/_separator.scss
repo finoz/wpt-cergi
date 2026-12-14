@@ -1,0 +1,15 @@
+// core/separator - base neutra. Stile registrato: is-style-special (da definire col design).
+
+.wp-block-separator {
+	height: 0;
+	margin-block: var(--space-m);
+	border: 0;
+	border-top: 1px solid currentColor;
+	color: var(--wp--preset--color--grey-300);
+
+	&.is-style-special {
+		width: 8rem;
+		border-top-width: 2px;
+		color: var(--wp--preset--color--ink);
+	}
+}

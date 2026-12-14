@@ -1,0 +1,26 @@
+// Utility: classi di visibilita responsive
+//
+// .hide-from-{bp}  -> display: none da quel breakpoint in su (min-width)
+// .hide-until-{bp} -> display: none sotto quel breakpoint (max-width)
+
+$breakpoints: (
+    'tablet':    768px,
+    'reading':   1032px,
+    'landscape': 1024px,
+    'content':   1280px,
+    'wide':      1440px,
+);
+
+@each $name, $value in $breakpoints {
+    .hide-from-#{$name} {
+        @media (min-width: $value) {
+            display: none !important;
+        }
+    }
+
+    .hide-until-#{$name} {
+        @media (max-width: calc($value - 1px)) {
+            display: none !important;
+        }
+    }
+}

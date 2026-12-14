@@ -1,0 +1,20 @@
+// FiCus Cergi - main stylesheet
+// I valori di brand vengono da theme.json -> CSS custom properties WP.
+// Non ridichiarare valori: usa var(--wp--preset--*).
+
+@use 'reset';
+@use 'utils';
+@use 'typography';
+@use 'layout';
+@use 'header';
+@use 'footer';
+
+// Block styles (contratto con inc/block-styles.php)
+@use 'blocks/button';
+@use 'blocks/separator';
+@use 'blocks/quote';
+@use 'blocks/groups-and-columns';
+@use 'blocks/images-and-galleries';
+@use 'blocks/pagination';
+@use 'blocks/post-list';
+@use 'blocks/post-card';

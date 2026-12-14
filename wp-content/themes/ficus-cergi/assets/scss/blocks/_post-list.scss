@@ -1,0 +1,51 @@
+// Post list - griglie di card (query loop e ficus_render_posts_list)
+
+.blog {
+	.site-main {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding-inline: var(--site-padding);
+		padding-block: 2.4rem;
+		max-width: var(--grid-content);
+		margin-inline: auto;
+	}
+}
+
+.posts-grid {
+	.wp-block-post-template {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-m) 4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		@media (min-width: 768px) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		> li { display: flex; margin: 0; }
+	}
+
+	// Listato archivio (prodotti, settori, materiali): dal Figma
+	// 2 colonne su mobile (gap 16), 4 su desktop (gap 24).
+	&.posts-grid--archive {
+		padding-inline: var(--site-padding);
+		max-width: var(--grid-wide);
+		margin-inline: auto;
+		.wp-block-post-template {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 3.2rem 1.6rem;
+			@media (min-width: 1024px) {
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: 3.2rem 2.4rem;
+			}
+		}
+	}
+
+	.wp-block-query-no-results {
+		grid-column: 1 / -1;
+		text-align: center;
+		color: var(--wp--preset--color--grey-600);
+		padding-block: var(--space-l);
+	}
+}

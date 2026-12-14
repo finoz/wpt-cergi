@@ -1,0 +1,39 @@
+// Reset minimale: non azzerare tutto, solo normalizzare.
+// Il block theme ha gia i suoi stili base.
+
+// Root 10px: 1rem = 10px (62.5% di 16px default browser).
+// Se l'utente ha un default diverso, la proporzione si mantiene.
+html {
+  font-size: 62.5%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+p,
+h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+// Rimuove i margini default che il block theme non rimuove
+.wp-site-blocks {
+  > * + * {
+    margin-block-start: 0;
+  }
+}

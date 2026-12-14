@@ -1,0 +1,358 @@
+// Layout globale: sezioni e struttura pagina
+
+@use 'typography' as t;
+
+// -- Misure del grid (da Figma e theme.json) ----------------------------------
+// In px perche le media query non seguono il root al 62.5%.
+// Devono combaciare con theme.json (layout.contentSize e wideSize, custom.reading-size)
+// e con --site-padding desktop (4.8rem = 48px).
+// reading-size (800px) non viene dal Figma: scelto a mano.
+$reading: 800px;
+$content: 1440px;
+$wide:    1440px;
+$pad:     48px;
+
+// -- Variabili globali ---------------------------------------------------------
+// Z-index: scala intera, crescente per unita. Aggiungere qui ogni nuovo livello.
+
+:root {
+	// Z-index
+	--z-overlay:    2;  // overlay mobile nav
+	--z-header:     3;  // header sticky
+	--z-menutoggle: 4;  // toggle mobile nav
+	--z-modal:      5;  // modali, popup, toast
+	--z-tooltip:    6;  // tooltip
+
+	// Padding laterale layout (Figma: 20 mobile, 48 desktop): usato da header e grid contenuto
+	--site-padding: 2.0rem;
+	@media (min-width: 768px) {
+		--site-padding: 4.8rem;
+	}
+
+	// Alias variabili grid con fallback hardcoded.
+	// Le variabili --wp--* vengono generate da WP nel <head>;
+	// il fallback garantisce che il grid funzioni anche se non disponibili.
+	--grid-reading: var(--wp--custom--reading-size, 800px);
+	--grid-content: var(--wp--style--global--content-size, 1440px);
+	--grid-wide:    var(--wp--style--global--wide-size, 1440px);
+
+	// Ritmo verticale fluido (mobile -> desktop), dai valori del Figma:
+	// padding di sezione 56 -> 96, gap tra blocchi 24 -> 48.
+	// La scala fissa dei token (4...128) e in theme.json (settings.spacing).
+	--space-s:  clamp(1.6rem, 2vw,    2.4rem);
+	--space-m:  clamp(2.4rem, 3.34vw, 4.8rem);
+	--space-l:  clamp(5.6rem, 6.67vw, 9.6rem);
+	--space-xl: clamp(8.0rem, 8.89vw, 12.8rem);
+}
+
+// Rimuove gap default tra blocchi a livello root
+.wp-site-blocks {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+	> * + * {
+		margin-block-start: 0;
+	}
+}
+
+// Admin: forziamo due cose per poter lavorare adeguatamente in editor
+.editor-styles-wrapper {
+	.editor-visual-editor__post-title-wrapper {
+		display: block;
+		background: #f0f0f0;
+		border-bottom: 1px dotted #ccc;
+		padding: 1em;
+		margin: 0 0 2rem 0;
+	}
+	.is-root-container {
+		display: grid !important;
+		row-gap: 1rem; // non reale, ma separa un minimo i blocchi in editor
+	}
+	.block-editor-block-list__block {
+		row-gap: 1rem; // non reale, ma separa un minimo i blocchi in editor
+	}
+	// Nasconde il placeholder "Aggiungi testo link Leggi tutto" del wp:post-excerpt.
+	// Non usiamo moreText: sul frontend l'elemento non viene renderizzato se vuoto.
+	.wp-block-post-excerpt__more-text {
+		display: none;
+	}
+}
+
+// Wrapper "trasparenti": nessun padding ne max-width proprio, passano il layout ai figli
+.site-main,
+.post-single__header,
+.post-navigation {
+	width: 100%;
+}
+
+.site-main {
+	flex: 1; // cresce per spingere il footer in fondo
+}
+
+// -- Grid contenuto -----------------------------------------------------------
+// Applicato a wp:post-content (div.wp-block-post-content).
+// 4 livelli di larghezza, simmetrici:
+//   full     -> da bordo a bordo, copre anche i padding esterni
+//   wide     -> var(--wp--style--global--wide-size)
+//   content  -> var(--wp--style--global--content-size)
+//   reading  -> var(--wp--custom--reading-size)   [theme.json settings.custom]
+
+.wp-block-post-content,
+.is-root-container,
+.post-single__header {
+	display: grid;
+
+	// Grid a step. L'algoritmo nativo di CSS Grid (Maximize Tracks) distribuisce lo
+	// spazio libero in parti UGUALI tra tutte le track minmax(0,X) della riga, quindi
+	// satura prima quelle con max piu piccolo (i gutter) molto prima che "reading"
+	// si avvicini al proprio: l'opposto della gerarchia che vogliamo
+	// (reading pieno, poi gutter content-reading, poi gutter wide-content).
+	// Per ottenere quest'ordine servono soglie esplicite invece di un'unica riga fluida.
+	// Soglie = grid-*-size + 2 x site-padding desktop, calcolate dalle variabili Sass
+	// in cima al file ($reading, $content, $wide, $pad). Con content = wide gli step 2 e 3
+	// coincidono: il gutter wide-content vale 0.
+	grid-template-columns:
+		[full-start]
+		minmax(var(--site-padding), 1fr)
+		[wide-start]
+		0px
+		[content-start]
+		0px
+		[reading-start]
+		minmax(0px, var(--grid-reading))
+		[reading-end]
+		0px
+		[content-end]
+		0px
+		[wide-end]
+		minmax(var(--site-padding), 1fr)
+		[full-end];
+
+	// Step 1: reading ha raggiunto il suo max (800px), il gutter content-reading
+	// inizia a crescere.
+	@media (min-width: #{$reading + 2 * $pad}) {
+		grid-template-columns:
+			[full-start]
+			minmax(var(--site-padding), 1fr)
+			[wide-start]
+			0px
+			[content-start]
+			minmax(0px, calc((var(--grid-content) - var(--grid-reading)) / 2))
+			[reading-start]
+			var(--grid-reading)
+			[reading-end]
+			minmax(0px, calc((var(--grid-content) - var(--grid-reading)) / 2))
+			[content-end]
+			0px
+			[wide-end]
+			minmax(var(--site-padding), 1fr)
+			[full-end];
+	}
+
+	// Step 2: content ha raggiunto il suo max (1280px), il gutter wide-content
+	// inizia a crescere.
+	@media (min-width: #{$content + 2 * $pad}) {
+		grid-template-columns:
+			[full-start]
+			minmax(var(--site-padding), 1fr)
+			[wide-start]
+			minmax(0px, calc((var(--grid-wide) - var(--grid-content)) / 2))
+			[content-start]
+			calc((var(--grid-content) - var(--grid-reading)) / 2)
+			[reading-start]
+			var(--grid-reading)
+			[reading-end]
+			calc((var(--grid-content) - var(--grid-reading)) / 2)
+			[content-end]
+			minmax(0px, calc((var(--grid-wide) - var(--grid-content)) / 2))
+			[wide-end]
+			minmax(var(--site-padding), 1fr)
+			[full-end];
+	}
+
+	// Step 3: wide ha raggiunto il suo max (1440px). Da qui lo spazio in eccesso
+	// viene assorbito solo dal padding esterno (le track 1fr si espandono solo
+	// dopo che tutte le track non flessibili hanno raggiunto il proprio tetto).
+	@media (min-width: #{$wide + 2 * $pad}) {
+		grid-template-columns:
+			[full-start]
+			minmax(var(--site-padding), 1fr)
+			[wide-start]
+			calc((var(--grid-wide) - var(--grid-content)) / 2)
+			[content-start]
+			calc((var(--grid-content) - var(--grid-reading)) / 2)
+			[reading-start]
+			var(--grid-reading)
+			[reading-end]
+			calc((var(--grid-content) - var(--grid-reading)) / 2)
+			[content-end]
+			calc((var(--grid-wide) - var(--grid-content)) / 2)
+			[wide-end]
+			minmax(var(--site-padding), 1fr)
+			[full-end];
+	}
+
+	// Default: larghezza content
+	> * {
+		grid-column: wide-start / wide-end;
+		@media (min-width: 768px) {
+			grid-column: content-start / content-end;
+		}
+	}
+
+	// Blocchi allargati
+	> .alignwide {
+		grid-column: wide-start / wide-end;
+	}
+
+	> .alignfull {
+		grid-column: full-start / full-end;
+	}
+
+	// Larghezza reading: stile "Reading" registrato via register_block_style.
+	> .is-style-reading-width {
+		width: 100%;
+		grid-column: wide-start / wide-end;
+		@media (min-width: 768px) {
+			grid-column: reading-start / reading-end;
+		}
+	}
+}
+
+// -- Spaziatura verticale tra blocchi -----------------------------------------
+// Owl selector: margine solo tra elementi adiacenti, non prima del primo.
+// Specificita crescente: il selettore piu specifico sovrascrive il default.
+
+.wp-block-post-content {
+
+	// Default tra blocchi generici
+	> * + * {
+		margin-block-start: var(--space-m);
+	}
+
+	// Stacca piu generosamente prima di un heading (nuova sezione)
+	> * + :is(h2, h3) {
+		margin-block-start: var(--space-l);
+	}
+
+	// Heading consecutivi e heading -> primo blocco: spazio ridotto
+	> :is(h1, h2, h3, h4, h5, h6) + *,
+	> :is(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6) {
+		margin-block-start: var(--space-s);
+	}
+
+	// Due full-bleed consecutivi: nessun gap doppio
+	> .alignfull + .alignfull {
+		margin-block-start: 0;
+	}
+
+	// Primo figlio: nessun margine sopra
+	> *:first-child {
+		margin-block-start: 0;
+	}
+}
+
+// Blocchi di testo: reading-width di default nel post content.
+// Tutto il resto resta a content-width. .alignwide e .alignfull sovrascrivono.
+.wp-block-post-content {
+	> :is(
+		.wp-block-paragraph,
+		.wp-block-heading,
+		.wp-block-list,
+		.wp-block-quote,
+		.wp-block-verse,
+		.wp-block-preformatted,
+		.wp-block-code
+	) {
+		grid-column: wide-start / wide-end;
+		@media (min-width: 768px) {
+			grid-column: reading-start / reading-end;
+		}
+	}
+}
+
+// -- Layout WP ----------------------------------------------------------------
+// Il CSS di wp-block-library e dequeued (inc/setup.php): gestiamo noi i layout.
+
+// flex
+.is-layout-flex {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 2.4rem;
+	margin-inline: auto; // centratura default
+}
+
+// Giustificazione del contenuto (classi generate da WP sui blocchi flex: buttons, group, social links...).
+// Orizzontale: justify-content. Verticale (.is-vertical): l'asse si inverte, quindi align-items.
+.is-layout-flex {
+	&.is-content-justification-center {
+		justify-content: center;
+		&.is-vertical {
+			justify-content: normal;
+			align-items: center;
+		}
+	}
+	&.is-content-justification-right {
+		justify-content: flex-end;
+		&.is-vertical {
+			justify-content: normal;
+			align-items: flex-end;
+		}
+	}
+}
+
+// grid: usato dal query block (post-template)
+.is-layout-grid {
+	display: grid;
+	gap: 2.4rem;
+}
+
+.alignleft {
+	margin-inline-end: auto;
+	align-self: flex-start;
+}
+.alignright {
+	margin-inline-start: auto;
+	align-self: flex-end;
+}
+.aligncenter { margin-inline: auto; }
+
+.alignwide { max-width: var(--wp--style--global--wide-size); }
+.alignfull { max-width: none; width: 100%; }
+
+.has-text-align-right  { text-align: right; }
+.has-text-align-center { text-align: center; }
+
+// -- Intestazione pagina / archivio -------------------------------------------
+// Usata da page-editorial, single e blocco ficus/archive-header.
+
+.entry-header {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--space-s);
+	width: 100%;
+	max-width: var(--grid-wide);
+	margin-inline: auto;
+	padding-inline: var(--site-padding);
+	padding-block: var(--space-l);
+
+	> * { margin: 0; }
+
+	&__meta {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 1.6rem;
+		@include t.label;
+	}
+
+	&__title {
+		@include t.display;
+	}
+
+	&__excerpt {
+		@include t.body-l;
+		max-width: var(--grid-reading);
+	}
+}

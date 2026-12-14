@@ -1,0 +1,50 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: wp-content/themes/ficus-cergi/package-lock.json
+
+      - name: Install dependencies
+        working-directory: wp-content/themes/ficus-cergi
+        run: npm ci
+
+      - name: Build assets
+        working-directory: wp-content/themes/ficus-cergi
+        run: npm run build
+
+      # Lo zip contiene la cartella "ficus-cergi" (lo slug del tema deve coincidere
+      # con il nome cartella) e il dist compilato, senza sorgenti e tooling.
+      - name: Create theme zip
+        working-directory: wp-content/themes
+        run: |
+          zip -r ficus-cergi.zip ficus-cergi \
+            --exclude "ficus-cergi/node_modules/*" \
+            --exclude "ficus-cergi/assets/scss/*" \
+            --exclude "ficus-cergi/assets/ts/*" \
+            --exclude "ficus-cergi/package.json" \
+            --exclude "ficus-cergi/package-lock.json" \
+            --exclude "ficus-cergi/vite.config.*" \
+            --exclude "ficus-cergi/tsconfig*" \
+            --exclude "*/.DS_Store"
+
+      - name: Create release and attach zip
+        uses: softprops/action-gh-release@v2
+        with:
+          files: wp-content/themes/ficus-cergi.zip
+          generate_release_notes: true

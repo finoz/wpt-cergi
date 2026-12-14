@@ -1,0 +1,21 @@
+// core/quote - base neutra. Stile registrato: is-style-highlight (da definire col design).
+
+.wp-block-quote {
+	margin: 0;
+	padding-inline-start: var(--space-s);
+	border-inline-start: 2px solid currentColor;
+
+	p { margin: 0; }
+
+	cite {
+		display: block;
+		margin-top: 1.6rem;
+		font-size: var(--wp--preset--font-size--small);
+		font-style: normal;
+	}
+
+	&.is-style-highlight {
+		font-size: var(--wp--preset--font-size--h3);
+		line-height: 1.3;
+	}
+}

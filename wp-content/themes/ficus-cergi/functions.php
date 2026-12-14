@@ -1,0 +1,27 @@
+<?php
+/**
+ * FiCus Cergi - tema unico (block theme).
+ *
+ * inc/        base comune, derivata da Ficus (prefisso ficus_): setup, asset Vite,
+ *             logo, icone, block styles, titoli, liste post, updater.
+ * inc/data/   dati del progetto: post type, tassonomie, campi e query.
+ *             Vedi inc/data/README.md.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+foreach ( [ 'setup', 'assets', 'logo', 'icons', 'block-styles', 'title', 'posts-list', 'updater' ] as $module ) {
+	require_once get_theme_file_path( "inc/{$module}.php" );
+}
+
+require_once get_theme_file_path( 'inc/data/loader.php' );
+
+// Aggiornamento automatico da GitHub Release (vedi README per la procedura).
+// Lo slug 'ficus-cergi' deve coincidere con il nome della cartella del tema.
+add_action( 'after_setup_theme', function () {
+	new Ficus_GitHub_Updater(
+		'ficus-cergi',
+		'finoz/wpt-cergi',
+		wp_get_theme()->get( 'Version' )
+	);
+} );

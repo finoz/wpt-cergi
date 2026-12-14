@@ -1,0 +1,50 @@
+// core/group, core/cover, core/columns - base neutra.
+// Stili registrati in inc/block-styles.php: valign-top, valign-space-between
+// (group e cover). reading-width e gestito da _layout.scss.
+
+// -- Group / Cover: allineamento verticale ------------------------------------
+.wp-block-group {
+	&.is-style-valign-top           { justify-content: flex-start; }
+	&.is-style-valign-space-between { justify-content: space-between; }
+}
+
+.wp-block-cover {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 40rem;
+	overflow: hidden;
+
+	&.is-style-valign-top           { align-items: flex-start; }
+	&.is-style-valign-space-between { align-items: stretch; justify-content: space-between; flex-direction: column; }
+
+	.wp-block-cover__image-background {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.wp-block-cover__inner-container {
+		position: relative;
+		width: 100%;
+	}
+}
+
+// -- Columns: impilate su mobile, affiancate da tablet ------------------------
+.wp-block-columns {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-m);
+
+	@media (min-width: 768px) {
+		flex-direction: row;
+	}
+}
+
+.wp-block-column {
+	flex: 1 1 0;
+	min-width: 0;
+}

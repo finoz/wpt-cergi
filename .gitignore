@@ -1,0 +1,11 @@
+.env
+
+# WordPress runtime (montati da Docker, non versionati)
+wp-content/uploads/
+wp-content/plugins/
+wp-content/cache/
+wp-content/upgrade/
+
+# OS
+.DS_Store
+Thumbs.db

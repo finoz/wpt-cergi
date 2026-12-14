@@ -1,0 +1,53 @@
+// core/button - base neutra. Stili registrati in inc/block-styles.php:
+// default (pieno), is-style-outline, is-style-text-link.
+// Il CSS core dei blocchi e dequeued: qui c'e tutto.
+
+@use '../typography' as t;
+
+.wp-block-button__link,
+.wp-element-button {
+	@include t.button;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1.2rem 2.4rem;
+	border: 1px solid var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--paper);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var(--wp--custom--transition, 150ms ease), color var(--wp--custom--transition, 150ms ease);
+
+	&:hover {
+		background: transparent;
+		color: var(--wp--preset--color--ink);
+	}
+}
+
+.wp-block-button.is-style-outline {
+	.wp-block-button__link {
+		background: transparent;
+		color: var(--wp--preset--color--ink);
+
+		&:hover {
+			background: var(--wp--preset--color--ink);
+			color: var(--wp--preset--color--paper);
+		}
+	}
+}
+
+.wp-block-button.is-style-text-link {
+	.wp-block-button__link {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+
+		&:hover {
+			background: transparent;
+			text-decoration-thickness: 2px;
+		}
+	}
+}

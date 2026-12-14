@@ -1,0 +1,48 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"site-main site-main--archive"} -->
+<main class="wp-block-group site-main site-main--archive">
+
+	<!-- Intestazione archivio: PHP block condizionale.
+	     is_home()    -> titolo + excerpt della page_for_posts
+	     is_archive() -> titolo + descrizione della tassonomia/post type/autore/data -->
+	<!-- wp:ficus/archive-header /-->
+
+	<!-- Query con inherit:true: segue la query WP della pagina corrente
+	     (archivio post type, tassonomia, autore, data, ricerca, ecc.) -->
+	<!-- wp:query {"queryId":1,"query":{"inherit":true},"className":"posts-grid posts-grid--archive"} -->
+	<div class="posts-grid posts-grid--archive">
+
+		<!-- wp:post-template {"layout":{"type":"grid"}} -->
+		<!-- wp:group {"className":"post-card","layout":{"type":"default"}} -->
+		<div class="wp-block-group post-card">
+			<!-- wp:post-featured-image {"isLink":true} /-->
+			<!-- wp:group {"className":"post-card__body","layout":{"type":"default"}} -->
+			<div class="wp-block-group post-card__body">
+				<!-- wp:post-terms {"term":"category","className":"post-card__category"} /-->
+				<!-- wp:post-title {"isLink":true,"level":3,"className":"post-card__title"} /-->
+				<!-- wp:post-excerpt {"moreText":"","className":"post-card__excerpt"} /-->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-no-results -->
+		<!-- wp:paragraph -->
+		<p>Nessun contenuto trovato.</p>
+		<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
+
+		<!-- wp:query-pagination {"className":"posts-navigation"} -->
+		<!-- wp:query-pagination-previous /-->
+		<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+
+	</div>
+	<!-- /wp:query -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
