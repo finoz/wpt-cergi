@@ -1,0 +1,379 @@
+// Scheda prodotto (PDP): dal Figma "Prodotto / Desktop 1445 OK" e "Mobile 390".
+// Blocchi: blocks/product-hero, product-details, product-cta, product-related.
+// Colori: middle-blue per l'intestazione e i chip, teal-blue per la fascia su misura.
+
+@use '../typography' as t;
+
+// -- Intestazione ---------------------------------------------------------------
+
+.product-hero {
+	display: flex;
+	flex-direction: column;
+	gap: 3.2rem;
+	padding: 2.4rem var(--site-padding) 3.2rem;
+	background: var(--wp--preset--color--middle-blue);
+	border-bottom: var(--line);
+
+	@media (min-width: 768px) {
+		gap: 6.4rem;
+		padding-block: 3.2rem 4.8rem;
+	}
+
+	// Famiglia a sinistra, codice a destra, linea sotto
+	&__meta {
+		@include t.label;
+		display: flex;
+		justify-content: space-between;
+		padding-bottom: 1.6rem;
+		border-bottom: var(--line);
+	}
+
+	&__title {
+		@include t.display;
+		margin: 0;
+	}
+
+	&__intro {
+		display: flex;
+		flex-direction: column;
+		gap: 2.4rem;
+
+		@media (min-width: 768px) {
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: flex-end;
+			gap: 6.4rem;
+		}
+	}
+
+	&__subtitle {
+		@include t.body-l;
+		max-width: 66rem;
+		margin: 0;
+	}
+
+	&__cta {
+		flex-shrink: 0;
+		align-self: stretch;
+		padding: 1.8rem 3.2rem;
+		text-align: center;
+
+		@media (min-width: 768px) {
+			align-self: auto;
+		}
+	}
+}
+
+// -- Galleria e specifiche -------------------------------------------------------
+
+.product-details {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 3.2rem;
+	padding: 2.4rem var(--site-padding) 4.8rem;
+	border-bottom: var(--line);
+
+	@media (min-width: 1024px) {
+		grid-template-columns: minmax(0, 1.21fr) minmax(0, 1fr); // 660 + 546 su 1344
+		column-gap: clamp(4.8rem, 9.6vw, 13.8rem);
+		align-items: start;
+		padding-block: 4.8rem;
+	}
+}
+
+// Mobile: immagini in fila con scorrimento laterale (la successiva si intravede)
+.product-gallery {
+	display: flex;
+	gap: 1.6rem;
+	margin-inline: calc(var(--site-padding) * -1);
+	padding-inline: var(--site-padding);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: var(--site-padding);
+
+	&__item {
+		flex: 0 0 85%;
+		margin: 0;
+		aspect-ratio: 1;
+		background: var(--wp--preset--color--grey-100);
+		scroll-snap-align: start;
+	}
+
+	&__img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	// Desktop: immagini impilate
+	@media (min-width: 1024px) {
+		flex-direction: column;
+		gap: 2.4rem;
+		margin-inline: 0;
+		padding-inline: 0;
+		overflow: visible;
+
+		&__item {
+			flex: none;
+			width: 100%;
+		}
+	}
+}
+
+// -- Specifiche -----------------------------------------------------------------
+// Righe separate da linee di 1px. Celle a due colonne con divisorio verticale;
+// una cella dispari in fondo occupa tutta la riga.
+
+.product-specs {
+	border-bottom: var(--line);
+}
+
+.spec-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	border-top: var(--line);
+
+	> .spec-cell:nth-child(even) {
+		border-left: var(--line);
+	}
+
+	> .spec-cell:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}
+
+.spec-cell {
+	display: flex;
+	flex-direction: column;
+	gap: 2.4rem;
+	min-width: 0;
+	padding: 2rem;
+
+	&__label {
+		@include t.label-l;
+		margin: 0;
+		color: var(--wp--preset--color--grey-600);
+	}
+
+	&__value {
+		@include t.spec;
+		margin: 0;
+	}
+}
+
+// Icone con etichetta (materiali, finiture)
+.spec-icons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2.4rem 4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.2rem;
+	}
+
+	.icon {
+		display: block;
+		width: 3.2rem;
+		height: 3.2rem;
+		color: var(--wp--preset--color--ink);
+	}
+
+	&__label {
+		@include t.label;
+	}
+
+	// Mobile: una riga con scorrimento laterale, voci in riquadri (come nel Figma)
+	@media (max-width: 1023px) {
+		flex-wrap: nowrap;
+		gap: 0.8rem;
+		margin-inline: -2rem;
+		padding-inline: 2rem;
+		overflow-x: auto;
+
+		&__item {
+			flex: 0 0 auto;
+			min-width: 11rem;
+			align-items: center;
+			padding: 1.6rem;
+			border: 1px solid var(--wp--preset--color--grey-300);
+			text-align: center;
+		}
+	}
+}
+
+// Chip (settori, certificazioni): non sono link
+.spec-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.8rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.spec-chip {
+	@include t.small;
+	padding: 1rem 1.4rem;
+	background: var(--wp--preset--color--middle-blue);
+	border: 1px solid var(--wp--preset--color--ink);
+}
+
+// -- Descrizione ----------------------------------------------------------------
+// Titolo a sinistra, testo a destra. Il testo e il contenuto nativo del prodotto:
+// dentro la colonna si disattiva il grid a 4 livelli di _layout.scss.
+
+.product-description {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2.4rem;
+	padding: 4.8rem var(--site-padding);
+
+	@media (min-width: 1024px) {
+		grid-template-columns: minmax(0, 34.2rem) minmax(0, 66rem);
+	}
+
+	&__title {
+		@include t.h3;
+		margin: 0;
+	}
+
+	.wp-block-post-content {
+		@include t.body-l;
+		display: block;
+
+		> * {
+			grid-column: auto;
+			max-width: none;
+		}
+
+		> * + * {
+			margin-block-start: 2.4rem;
+		}
+	}
+}
+
+// -- Fascia "su misura" ----------------------------------------------------------
+
+.product-cta {
+	display: flex;
+	flex-direction: column;
+	gap: 4rem;
+	padding: 5.6rem var(--site-padding);
+	background: var(--wp--preset--color--teal-blue);
+	color: var(--wp--preset--color--paper);
+
+	@media (min-width: 768px) {
+		padding-block: 9.6rem;
+	}
+
+	&__title {
+		@include t.h1;
+		max-width: 77.4rem;
+		margin: 0;
+	}
+
+	&__text {
+		@include t.body-l;
+		margin: 0;
+	}
+
+	&__rule {
+		width: 100%;
+		margin: 0;
+		border: 0;
+		border-top: 1px solid var(--wp--preset--color--paper);
+	}
+
+	&__button {
+		align-self: stretch;
+		padding: 1.8rem 3.2rem;
+		border-color: var(--wp--preset--color--middle-blue);
+		background: var(--wp--preset--color--middle-blue);
+		color: var(--wp--preset--color--ink);
+		text-align: center;
+
+		@media (min-width: 768px) {
+			align-self: flex-start;
+		}
+
+		&:hover {
+			border-color: var(--wp--preset--color--paper);
+			background: transparent;
+			color: var(--wp--preset--color--paper);
+		}
+	}
+}
+
+// -- Altri prodotti --------------------------------------------------------------
+
+.product-related {
+	padding: 4.8rem var(--site-padding) 6.4rem;
+
+	@media (min-width: 768px) {
+		padding-block: 6.4rem 9.6rem;
+	}
+
+	&__header {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 2.4rem;
+		margin-bottom: 3.2rem;
+	}
+
+	&__title {
+		@include t.h3;
+		margin: 0;
+	}
+
+	&__all {
+		@include t.small;
+		color: var(--wp--preset--color--teal-blue);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	// Mobile: scorrimento laterale; desktop: 4 colonne
+	.posts-grid .wp-block-post-template {
+		display: flex;
+		gap: 1.6rem;
+		margin-inline: calc(var(--site-padding) * -1);
+		padding-inline: var(--site-padding);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+
+		> li {
+			flex: 0 0 68%;
+			scroll-snap-align: start;
+		}
+
+		@media (min-width: 1024px) {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 2.4rem;
+			margin-inline: 0;
+			padding-inline: 0;
+			overflow: visible;
+
+			> li {
+				flex: none;
+			}
+		}
+	}
+}
+
+// Card prodotto: immagine quadrata, anche senza immagine (riquadro vuoto)
+.posts-grid--products .post-card .wp-block-post-featured-image {
+	aspect-ratio: 1;
+
+	&--empty {
+		background: var(--wp--preset--color--grey-100);
+	}
+}

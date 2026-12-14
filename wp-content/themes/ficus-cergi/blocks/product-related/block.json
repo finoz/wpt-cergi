@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cergi/product-related",
+	"title": "Scheda prodotto: altri prodotti",
+	"category": "theme",
+	"description": "Altri prodotti della stessa famiglia (fino a 4) con link al listato.",
+	"textdomain": "ficus-cergi",
+	"usesContext": [ "postId", "postType" ],
+	"render": "file:./render.php",
+	"supports": {
+		"html": false
+	}
+}

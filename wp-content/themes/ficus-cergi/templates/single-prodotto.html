@@ -3,16 +3,27 @@
 <!-- wp:group {"tagName":"main","className":"site-main site-main--single site-main--prodotto"} -->
 <main class="wp-block-group site-main site-main--single site-main--prodotto">
 
-	<!-- PROVVISORIO: la scheda prodotto vera (galleria a sinistra, testo a destra,
-	     sottotitolo, specifiche, icone, relazioni) arriva con blocchi server-side dedicati. -->
-	<!-- wp:group {"className":"entry-header"} -->
-	<div class="wp-block-group entry-header">
-		<!-- wp:post-title {"level":1,"className":"entry-header__title"} /-->
-		<!-- wp:post-excerpt {"moreText":"","className":"entry-header__excerpt"} /-->
+	<!-- wp:ficus/breadcrumb /-->
+
+	<!-- Famiglia e codice, titolo, sottotitolo, CTA -->
+	<!-- wp:cergi/product-hero /-->
+
+	<!-- Galleria a sinistra, specifiche a destra -->
+	<!-- wp:cergi/product-details /-->
+
+	<!-- Descrizione lunga: e il contenuto nativo del prodotto -->
+	<!-- wp:group {"className":"product-description","layout":{"type":"default"}} -->
+	<div class="wp-block-group product-description">
+		<!-- wp:heading {"level":2,"className":"product-description__title"} -->
+		<h2 class="wp-block-heading product-description__title">Descrizione</h2>
+		<!-- /wp:heading -->
+		<!-- wp:post-content /-->
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+	<!-- wp:cergi/product-cta /-->
+
+	<!-- wp:cergi/product-related /-->
 
 </main>
 <!-- /wp:group -->

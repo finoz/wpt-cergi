@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cergi/product-cta",
+	"title": "Scheda prodotto: fascia su misura",
+	"category": "theme",
+	"description": "Fascia colorata con invito a raccontare il progetto e pulsante verso il contatto.",
+	"textdomain": "ficus-cergi",
+	"usesContext": [ "postId", "postType" ],
+	"render": "file:./render.php",
+	"supports": {
+		"html": false
+	}
+}

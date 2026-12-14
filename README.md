@@ -99,6 +99,22 @@ wpt-cergi/
 - Un file SCSS per contesto; `blocks/` ha un file per ogni core block personalizzato.
 - Prefisso `ficus_` per la base riusabile, `cergi_` per il codice specifico del progetto.
 
+## Stili e pattern per le pagine
+
+Le pagine editoriali (home e altre) si compongono con blocchi core e il blocco **Elenco**; l'aspetto
+si sceglie dal pannello **Stile** del blocco. Registrati in `inc/block-styles.php` e `inc/data/entry-list.php`,
+CSS in `assets/scss/blocks/_editorial.scss` e `_entry-list.scss`.
+
+| Blocco | Stili |
+|---|---|
+| Gruppo | Sezione, Intestazione di sezione, Fascia a tutta larghezza, Hero, Riga alta, Testo e azioni, Celle dati |
+| Paragrafo | Etichetta, Numero grande |
+| Galleria | Slider con contatore (e i carousel) |
+| Elenco (famiglie, settori, materiali, prodotti) | Righe, Celle, Card |
+
+I **pattern** in `patterns/` (categoria "Cergi") mettono insieme le sezioni della home; "Home completa"
+le include tutte. Colori di sfondo e testo si scelgono dalla palette del tema.
+
 ## Rilascio e aggiornamenti automatici
 
 Il tema si aggiorna da GitHub tramite `Ficus_GitHub_Updater` (repo `finoz/wpt-cergi`).

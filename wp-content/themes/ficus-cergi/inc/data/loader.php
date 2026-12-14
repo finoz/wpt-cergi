@@ -9,6 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/queries.php';
+require_once __DIR__ . '/product.php';
+require_once __DIR__ . '/entry-list.php';
 require_once __DIR__ . '/seed.php'; // strumento dati di esempio, non esiste in produzione
 
 add_action( 'init', function () {
@@ -19,6 +21,13 @@ add_action( 'init', function () {
 		ficus_register_taxonomy( $slug, $config );
 	}
 }, 5 );
+
+// Blocchi server-side della scheda prodotto (blocks/product-*), usati da templates/single-prodotto.html.
+add_action( 'init', function () {
+	foreach ( [ 'product-hero', 'product-details', 'product-cta', 'product-related' ] as $block ) {
+		register_block_type( get_theme_file_path( "blocks/{$block}" ) );
+	}
+} );
 
 add_action( 'acf/init', function () {
 	foreach ( ficus_data_configs( 'fields' ) as $slug => $config ) {

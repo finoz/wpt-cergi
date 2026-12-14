@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-foreach ( [ 'setup', 'assets', 'logo', 'icons', 'block-styles', 'title', 'posts-list', 'updater' ] as $module ) {
+foreach ( [ 'setup', 'assets', 'logo', 'icons', 'breadcrumb', 'patterns', 'block-styles', 'title', 'posts-list', 'updater' ] as $module ) {
 	require_once get_theme_file_path( "inc/{$module}.php" );
 }
 

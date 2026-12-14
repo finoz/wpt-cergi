@@ -1,0 +1,41 @@
+// Breadcrumb (ficus/breadcrumb): Inter 13, voci grigie, ultima voce in ink, linea sotto.
+
+@use '../typography' as t;
+
+.breadcrumb {
+	padding: 1.2rem var(--site-padding);
+	border-bottom: var(--line);
+
+	@media (min-width: 768px) {
+		padding-block: 1.6rem;
+	}
+
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		@include t.small;
+	}
+
+	&__item {
+		color: var(--wp--preset--color--ink);
+
+		a {
+			color: var(--wp--preset--color--grey-600);
+			text-decoration: none;
+
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+
+		& + &::before {
+			content: '/';
+			margin-right: 0.6rem;
+			color: var(--wp--preset--color--grey-300);
+		}
+	}
+}

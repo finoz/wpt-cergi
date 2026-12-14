@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cergi/product-hero",
+	"title": "Scheda prodotto: intestazione",
+	"category": "theme",
+	"description": "Famiglia e codice, titolo, sottotitolo e pulsante di richiesta del prodotto.",
+	"textdomain": "ficus-cergi",
+	"usesContext": [ "postId", "postType" ],
+	"render": "file:./render.php",
+	"supports": {
+		"html": false
+	}
+}

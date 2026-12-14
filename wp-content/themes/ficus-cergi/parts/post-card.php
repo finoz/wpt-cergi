@@ -22,9 +22,12 @@ $cat_links = array_map(
 		<?php if ( has_post_thumbnail() ) : ?>
 		<figure class="wp-block-post-featured-image">
 			<a href="<?php the_permalink(); ?>">
-				<?php the_post_thumbnail( 'card' ); ?>
+				<?php the_post_thumbnail( get_post_type() === 'prodotto' ? 'medium_large' : 'card' ); ?>
 			</a>
 		</figure>
+		<?php elseif ( get_post_type() === 'prodotto' ) : ?>
+		<?php // Prodotto senza immagine: riquadro vuoto che tiene la griglia allineata. ?>
+		<figure class="wp-block-post-featured-image wp-block-post-featured-image--empty" aria-hidden="true"></figure>
 		<?php endif; ?>
 
 		<div class="wp-block-group post-card__body">

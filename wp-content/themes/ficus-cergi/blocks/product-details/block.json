@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cergi/product-details",
+	"title": "Scheda prodotto: galleria e specifiche",
+	"category": "theme",
+	"description": "Galleria immagini a sinistra, specifiche tecniche a destra (materiali, finiture, settori, stampa, certificazioni).",
+	"textdomain": "ficus-cergi",
+	"usesContext": [ "postId", "postType" ],
+	"render": "file:./render.php",
+	"supports": {
+		"html": false
+	}
+}

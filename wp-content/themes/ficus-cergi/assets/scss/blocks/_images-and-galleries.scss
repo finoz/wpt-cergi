@@ -237,7 +237,8 @@ dialog.gallery-lightbox {
 	.wp-block-gallery {
 		&.is-style-carousel,
 		&.is-style-carousel-arrows,
-		&.is-style-carousel-dots {
+		&.is-style-carousel-dots,
+		&.is-style-slider {
 			position: relative;
 
 			.wp-block-image:not(:first-child) {

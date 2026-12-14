@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ficus/breadcrumb",
+	"title": "Breadcrumb",
+	"category": "theme",
+	"description": "Percorso di navigazione (Home > Prodotti > Famiglia > Pagina), ricavato dal contesto.",
+	"textdomain": "ficus-cergi",
+	"render": "file:./render.php",
+	"supports": {
+		"html": false
+	}
+}

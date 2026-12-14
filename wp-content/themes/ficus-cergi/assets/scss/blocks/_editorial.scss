@@ -1,0 +1,348 @@
+// Struttura editoriale: sezioni, fasce, hero, celle dati, slider.
+// Sono stili dei blocchi core, scelti dal pannello Stile: cambiano l'aspetto, non il markup.
+// I colori di sfondo e del testo si scelgono dalla palette nel pannello del blocco.
+// Registrati in inc/block-styles.php. Pattern pronti in patterns/.
+
+@use '../typography' as t;
+
+// -- Paragrafi ------------------------------------------------------------------
+
+p.is-style-label {
+	@include t.label;
+	margin: 0;
+}
+
+// Numero decorativo (Figma: Type/Display XL, 200px)
+p.is-style-big-number {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(9.6rem, 13.9vw, 20rem);
+	font-weight: 700;
+	line-height: 0.95;
+	letter-spacing: -0.04em;
+}
+
+// -- Sezione --------------------------------------------------------------------
+// Dentro il contenuto di una pagina: le colonne del grid danno gia il padding laterale,
+// qui solo il ritmo verticale (Figma: 64 sopra, 96 sotto).
+
+.wp-block-group.is-style-section {
+	display: flex;
+	flex-direction: column;
+	gap: 3.2rem;
+	padding-block: clamp(3.2rem, 4.44vw, 6.4rem) var(--space-l);
+
+	@media (min-width: 768px) {
+		gap: 4rem;
+	}
+
+	.wp-block-columns {
+		align-items: flex-start;
+		gap: 2.4rem;
+	}
+
+	.wp-block-column p {
+		@include t.body-l;
+		margin: 0;
+	}
+}
+
+// Intestazione: titolo a sinistra, link a destra, linea sotto
+.wp-block-group.is-style-section-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 2.4rem;
+	padding-bottom: 1.2rem;
+	border-bottom: var(--line);
+
+	> .wp-block-heading {
+		@include t.h3;
+		margin: 0;
+	}
+
+	.wp-block-buttons {
+		flex-shrink: 0;
+		margin: 0;
+	}
+
+	.is-style-text-link .wp-block-button__link {
+		@include t.small;
+		color: var(--wp--preset--color--teal-blue);
+	}
+}
+
+// Colonne con larghezze scelte nel pannello (flex-basis inline): niente crescita
+.wp-block-column[style*="flex-basis"] {
+	flex-grow: 0;
+}
+
+// Le sezioni e le fasce hanno gia il loro spazio: niente margine in piu tra una e l'altra
+.wp-block-post-content > .wp-block-group:is(.is-style-section, .is-style-band, .is-style-hero) {
+	margin-block-start: 0;
+}
+
+// -- Fasce a tutta larghezza (Hero e Fascia) -------------------------------------
+// La fascia riprende le colonne del grid del contenuto (grid-template-columns: inherit),
+// cosi lo sfondo va a tutta larghezza e il contenuto resta allineato al resto della pagina.
+// Va usata con allineamento "Larghezza intera" dentro il contenuto della pagina.
+
+.wp-block-group:is(.is-style-hero, .is-style-band) {
+	display: grid;
+	grid-template-columns: inherit;
+
+	> * {
+		grid-column: wide-start / wide-end;
+		min-width: 0;
+		margin: 0;
+
+		@media (min-width: 768px) {
+			grid-column: content-start / content-end;
+		}
+	}
+}
+
+// Riga alta: etichetta a sinistra, etichetta a destra, linea sotto (Figma: "Riga alta")
+.wp-block-group.is-style-meta-row {
+	display: flex;
+	justify-content: space-between;
+	padding-bottom: 1.6rem;
+	border-bottom: var(--line);
+
+	> p {
+		margin: 0;
+	}
+}
+
+// Testo e azioni: testo a sinistra, pulsanti a destra in basso
+.wp-block-group.is-style-split {
+	display: flex;
+	flex-direction: column;
+	gap: 2.4rem;
+
+	@media (min-width: 768px) {
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 6.4rem;
+	}
+
+	> p {
+		@include t.body-l;
+		max-width: 66rem;
+		margin: 0;
+	}
+
+	.wp-block-buttons {
+		flex-shrink: 0;
+		gap: 1.2rem;
+		margin: 0;
+	}
+
+	.wp-block-button__link {
+		padding: 1.8rem 3.2rem;
+	}
+}
+
+.wp-block-group.is-style-hero {
+	row-gap: 3.2rem;
+	padding-block: 2.4rem 3.2rem;
+
+	@media (min-width: 768px) {
+		row-gap: 6.4rem;
+		padding-block: 3.2rem 6.4rem;
+	}
+
+	> .wp-block-heading {
+		@include t.display;
+	}
+
+	// Pulsanti a tutta larghezza su mobile, come nel Figma
+	@media (max-width: 767px) {
+		.wp-block-buttons,
+		.wp-block-button,
+		.wp-block-button__link {
+			display: flex;
+			width: 100%;
+			justify-content: center;
+		}
+
+		.wp-block-buttons {
+			flex-direction: column;
+		}
+	}
+}
+
+.wp-block-group.is-style-band {
+	row-gap: 4rem;
+	padding-block: 5.6rem;
+
+	@media (min-width: 768px) {
+		padding-block: 9.6rem;
+	}
+
+	> .wp-block-heading {
+		@include t.h1;
+	}
+
+	> p {
+		@include t.body-l;
+	}
+
+	// La linea sopra il pulsante: sul contenitore dei pulsanti, senza blocchi in piu
+	> .wp-block-buttons {
+		padding-top: 4rem;
+		border-top: 1px solid currentColor;
+	}
+
+	.wp-block-button__link {
+		padding: 1.8rem 3.2rem;
+		border-color: var(--wp--preset--color--middle-blue);
+		background: var(--wp--preset--color--middle-blue);
+		color: var(--wp--preset--color--ink);
+
+		&:hover {
+			border-color: currentColor;
+			background: transparent;
+			color: inherit;
+		}
+	}
+}
+
+// -- Celle dati ------------------------------------------------------------------
+// Un gruppo "Celle dati" contiene gruppi (le celle), ciascuno con etichetta e valore.
+// Desktop: una colonna per cella, qualunque sia il loro numero. Mobile: righe.
+
+.wp-block-group.is-style-cells {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	border-top: var(--line);
+	border-bottom: var(--line);
+
+	@media (min-width: 768px) {
+		grid-template-columns: none;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
+	}
+
+	> .wp-block-group {
+		display: flex;
+		flex-direction: column;
+		gap: 1.6rem;
+		padding: 2.4rem;
+
+		@media (min-width: 768px) {
+			min-height: 18rem;
+		}
+
+		&:not(:first-child) {
+			border-top: var(--line);
+
+			@media (min-width: 768px) {
+				border-top: 0;
+				border-left: var(--line);
+			}
+		}
+
+		p {
+			margin: 0;
+		}
+
+		p.is-style-label {
+			color: var(--wp--preset--color--grey-600);
+		}
+	}
+}
+
+// -- Gallerie ---------------------------------------------------------------------
+
+// Gallery non carousel: immagini affiancate (il CSS core e dequeued)
+.wp-block-gallery {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.6rem;
+
+	> .wp-block-image {
+		flex: 1 1 0;
+		min-width: 12rem;
+	}
+}
+
+// Slider con contatore (stile "Slider con contatore"): contatore in alto a sinistra,
+// frecce in basso a destra, su fondo ink. Proporzioni: 2:1 desktop, 3:2 mobile.
+// Comportamento in assets/ts/components/gallery.ts.
+
+.wp-block-gallery.is-style-slider {
+	--slider-ratio: 3 / 2;
+	display: block;
+	padding-bottom: 0;
+
+	@media (min-width: 768px) {
+		--slider-ratio: 2 / 1;
+	}
+
+	.gallery-carousel__inner {
+		position: relative;
+		overflow: hidden;
+
+		.wp-block-image {
+			aspect-ratio: var(--slider-ratio);
+			margin: 0;
+
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+	}
+
+	.swiper-pagination {
+		position: absolute;
+		top: 1.6rem;
+		left: 1.6rem;
+		bottom: auto;
+		width: auto;
+		z-index: 2;
+		padding: 0.8rem 1.2rem;
+		background: var(--wp--preset--color--ink);
+		color: var(--wp--preset--color--paper);
+		font-size: var(--wp--preset--font-size--small);
+		line-height: 1;
+	}
+
+	.swiper-button-prev,
+	.swiper-button-next {
+		position: absolute;
+		top: auto;
+		bottom: 0;
+		z-index: 2;
+		width: 4.4rem;
+		height: 3.2rem;
+		margin: 0;
+		border: 0;
+		background-color: var(--wp--preset--color--ink);
+		color: var(--wp--preset--color--paper);
+		transform: none;
+	}
+
+	.swiper-button-next {
+		right: 0;
+		left: auto;
+	}
+
+	.swiper-button-prev {
+		right: 4.4rem;
+		left: auto;
+		border-right: 1px solid var(--wp--preset--color--paper);
+
+		&::before { content: '←'; }
+	}
+
+	.swiper-button-next::before { content: '→'; }
+
+	&:hover .swiper-button-prev,
+	&:hover .swiper-button-next {
+		background-color: var(--wp--preset--color--ink);
+	}
+}

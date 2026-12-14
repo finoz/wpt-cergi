@@ -1,0 +1,231 @@
+// Blocco Elenco (cergi/entry-list). Tre layout, stessi pezzi:
+//   immagine, icona, etichetta, titolo, testo, freccia.
+// Righe: elenco categorie. Celle: settori e materiali. Card: prodotti.
+// Hover: azzurro (middle-blue), come nel Figma.
+// Markup e fonti: inc/data/entry-list.php.
+
+@use '../typography' as t;
+
+.entry-list {
+	&__items {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__item {
+		margin: 0;
+	}
+
+	&__link {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+		transition: background-color var(--wp--custom--transition, 150ms ease);
+	}
+
+	&__arrow::before {
+		content: '→';
+	}
+
+	&__icon .icon {
+		display: block;
+		width: 2.4rem;
+		height: 2.4rem;
+	}
+
+	&__label {
+		@include t.label;
+		color: var(--wp--preset--color--grey-600);
+	}
+
+	&__excerpt {
+		@include t.small;
+		color: var(--wp--preset--color--grey-600);
+	}
+
+	&__empty {
+		margin: 0;
+		color: var(--wp--preset--color--grey-600);
+	}
+
+	// L'immagine serve solo alle card
+	&__image {
+		display: none;
+	}
+}
+
+// Il link e interattivo: hover e focus in azzurro, in tutti i layout
+.entry-list__link:hover,
+.entry-list__link:focus-visible {
+	background: var(--wp--preset--color--middle-blue);
+}
+
+// -- Righe ----------------------------------------------------------------------
+
+.entry-list.is-style-rows {
+	.entry-list__items {
+		border-top: var(--line);
+	}
+
+	.entry-list__item {
+		border-bottom: var(--line);
+	}
+
+	.entry-list__link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 2.4rem;
+		padding: 2.8rem 1.2rem;
+	}
+
+	.entry-list__title {
+		@include t.h3;
+		font-weight: 600;
+	}
+
+	.entry-list__icon,
+	.entry-list__label,
+	.entry-list__excerpt {
+		display: none;
+	}
+}
+
+// -- Celle ----------------------------------------------------------------------
+// Desktop: colonne affiancate (una per voce, fino a 5), icona in alto, freccia in basso.
+// Mobile: righe con etichetta sopra, icona, titolo e freccia (come nel Figma).
+
+.entry-list.is-style-cells {
+	.entry-list__items {
+		border-top: var(--line);
+
+		@media (min-width: 768px) {
+			display: grid;
+			grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+			border-bottom: var(--line);
+		}
+	}
+
+	.entry-list__item {
+		border-bottom: var(--line);
+
+		@media (min-width: 768px) {
+			border-bottom: 0;
+
+			&:not(:first-child) {
+				border-left: var(--line);
+			}
+		}
+	}
+
+	.entry-list__link {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		column-gap: 1.2rem;
+		align-items: center;
+		padding: 1.6rem 0;
+
+		@media (min-width: 768px) {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.8rem;
+			min-height: 26.4rem;
+			padding: 2.4rem;
+		}
+	}
+
+	.entry-list__label {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		margin-bottom: 0.8rem;
+		order: 2;
+	}
+
+	.entry-list__icon {
+		grid-column: 1;
+		grid-row: 2;
+		order: 1;
+		margin-bottom: 0.8rem;
+
+		@media (max-width: 767px) {
+			margin-bottom: 0;
+		}
+	}
+
+	.entry-list__title {
+		@include t.card-title;
+		grid-column: 2;
+		grid-row: 2;
+		order: 3;
+		font-weight: 500;
+	}
+
+	.entry-list__excerpt {
+		display: none;
+	}
+
+	.entry-list__arrow {
+		grid-column: 3;
+		grid-row: 2;
+		order: 4;
+
+		@media (min-width: 768px) {
+			margin-top: auto;
+		}
+	}
+
+	// Senza icona il titolo parte dalla prima colonna
+	.entry-list__link:not(:has(.entry-list__icon)) .entry-list__title {
+		@media (max-width: 767px) {
+			grid-column: 1 / 3;
+		}
+	}
+}
+
+// -- Card -----------------------------------------------------------------------
+
+.entry-list.is-style-cards {
+	.entry-list__items {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3.2rem 1.6rem;
+
+		@media (min-width: 1024px) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 3.2rem 2.4rem;
+		}
+	}
+
+	.entry-list__link {
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+		height: 100%;
+	}
+
+	// Immagine quadrata; senza immagine resta il riquadro grigio
+	.entry-list__image {
+		display: block;
+		aspect-ratio: 1;
+		overflow: hidden;
+		background: var(--wp--preset--color--grey-100);
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.entry-list__icon,
+	.entry-list__arrow {
+		display: none;
+	}
+
+	.entry-list__title {
+		@include t.card-title;
+	}
+}

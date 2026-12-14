@@ -10,6 +10,7 @@ import carouselHelper from '../utils/carouselHelper'
 interface CarouselOptions {
 	hasArrows: boolean
 	hasDots: boolean
+	isSlider: boolean
 }
 
 // -- Carousel -----------------------------------------------------------------
@@ -17,14 +18,17 @@ interface CarouselOptions {
 function getCarouselOptions(el: HTMLElement): CarouselOptions {
 	return {
 		hasArrows: el.classList.contains('is-style-carousel') ||
-		           el.classList.contains('is-style-carousel-arrows'),
+		           el.classList.contains('is-style-carousel-arrows') ||
+		           el.classList.contains('is-style-slider'),
 		hasDots:   el.classList.contains('is-style-carousel') ||
-		           el.classList.contains('is-style-carousel-dots'),
+		           el.classList.contains('is-style-carousel-dots') ||
+		           el.classList.contains('is-style-slider'),
+		isSlider:  el.classList.contains('is-style-slider'),
 	}
 }
 
 function initCarousel(galleryEl: HTMLElement): void {
-	const { hasArrows, hasDots } = getCarouselOptions(galleryEl)
+	const { hasArrows, hasDots, isSlider } = getCarouselOptions(galleryEl)
 
 	// Crea un container interno che diventa il vero Swiper.
 	// La gallery WP porta classi come is-layout-flex che interferiscono con
@@ -54,7 +58,7 @@ function initCarousel(galleryEl: HTMLElement): void {
 		...(hasDots && {
 			pagination: {
 				el: inner.querySelector<HTMLElement>('.swiper-pagination') ?? undefined,
-				type: 'bullets',
+				type: isSlider ? 'fraction' : 'bullets',
 				clickable: true,
 			},
 		}),
@@ -184,6 +188,7 @@ export function initGalleries(): void {
 		'.is-style-carousel',
 		'.is-style-carousel-arrows',
 		'.is-style-carousel-dots',
+		'.is-style-slider',
 	]
 
 	carouselSelectors.forEach(selector => {

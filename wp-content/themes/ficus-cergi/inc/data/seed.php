@@ -113,6 +113,14 @@ function cergi_seed_run( bool $update ): array {
 		}
 
 		cergi_seed_prodotto_field( 'sottotitolo', $item['sottotitolo'] ?? cergi_seed_default( 'sottotitolo' ), $id );
+
+		// Specifiche: dal JSON (default per famiglia o valori del prodotto)
+		foreach ( [ 'spessore_min', 'spessore_max', 'quantita_minima', 'capacita_produttiva' ] as $name ) {
+			if ( isset( $item[ $name ] ) ) cergi_seed_prodotto_field( $name, $item[ $name ], $id );
+		}
+		if ( ! empty( $item['dimensioni'] ) ) {
+			cergi_seed_prodotto_field( 'dimensioni', $item['dimensioni'], $id );
+		}
 	}
 
 	// 4. Pagine
@@ -179,7 +187,7 @@ function cergi_seed_post( string $type, array $item, bool $update, array &$log )
 		'post_title'   => $item['title'],
 		'post_name'    => $item['slug'],
 		'post_excerpt' => $item['excerpt'] ?? cergi_seed_default( 'excerpt' ),
-		'post_content' => $item['content'] ?? cergi_seed_content(),
+		'post_content' => cergi_seed_pattern( $item['pattern'] ?? '' ) ?: ( $item['content'] ?? cergi_seed_content() ),
 		'menu_order'   => $item['order'] ?? 0,
 	];
 
@@ -298,6 +306,17 @@ function cergi_seed_default( string $key ): string {
 	];
 
 	return $defaults[ $key ] ?? '';
+}
+
+/**
+ * Contenuto di un pattern del tema (es. la home), se esiste.
+ */
+function cergi_seed_pattern( string $slug ): string {
+	if ( ! $slug ) return '';
+
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
+
+	return is_array( $pattern ) ? (string) ( $pattern['content'] ?? '' ) : '';
 }
 
 function cergi_seed_content(): string {

@@ -24,6 +24,7 @@ $pad:     48px;
 	--z-tooltip:    6;  // tooltip
 
 	// Padding laterale layout (Figma: 20 mobile, 48 desktop): usato da header e grid contenuto
+	--line: 1px solid var(--wp--preset--color--ink); // linee di separazione del Figma
 	--site-padding: 2.0rem;
 	@media (min-width: 768px) {
 		--site-padding: 4.8rem;
@@ -280,7 +281,8 @@ $pad:     48px;
 	flex-direction: row;
 	flex-wrap: wrap;
 	gap: 2.4rem;
-	margin-inline: auto; // centratura default
+	// Niente margin-inline: auto: dentro un contenitore flex in colonna (es. una Sezione)
+	// i margini automatici tolgono lo stretch e il blocco non occupa piu il 100%.
 }
 
 // Giustificazione del contenuto (classi generate da WP sui blocchi flex: buttons, group, social links...).

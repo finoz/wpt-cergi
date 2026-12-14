@@ -24,6 +24,7 @@ inc/data/
 | Finitura, Stampa, Certificazione | tassonomie su prodotto | vocabolari controllati, senza pagine pubbliche |
 | Galleria | campo ACF su prodotto, settore, materiale | |
 | Codice, sottotitolo | campi ACF su prodotto | |
+| Vincoli dimensionali, spessore, quantità minima, capacità | campi ACF su prodotto | celle delle specifiche nella scheda; il seed le compila per famiglia |
 | Settori, materiali | campi Relationship su prodotto | vedi sotto |
 | Micro-descrizione della card | excerpt nativo del prodotto | |
 | Descrizione lunga | contenuto nativo del prodotto | |
@@ -105,6 +106,6 @@ URL: `/settori/` e `/materiali/` al plurale (deciso). Si cambiano in una riga (`
 - **Specifiche numeriche** (spessore, larghezza, passo, quantità minime...): il documento cliente le
   dichiara per famiglia. Se tutti i prodotti di una famiglia mostrano gli stessi intervalli bastano
   campi sul termine `famiglia` (la tassonomia resta semplice); se ogni prodotto ha i suoi valori,
-  vanno sul prodotto. Non sono ancora definite.
+  vanno sul prodotto. Per ora sono campi del prodotto; spostarle sul termine non cambia i template, solo dove si leggono.
 - **Pagine delle tassonomie**: finitura, stampa e certificazione non hanno URL pubblici. Se servisse
   un listato per finitura, si attiva cambiando `public` e `rewrite` nel file.

@@ -7,8 +7,8 @@
   ],
 
   "finiture": [
-    { "slug": "fori-areazione",       "title": "Fori areazione" },
-    { "slug": "fustella-a-fagiolo",   "title": "Fustella a fagiolo" },
+    { "slug": "fori-aerazione",       "title": "Fori aerazione" },
+    { "slug": "fustella-fagiolo",     "title": "Fustella a fagiolo" },
     { "slug": "fustella-euro",        "title": "Fustella euro" },
     { "slug": "gancio",               "title": "Gancio" },
     { "slug": "pretaglio",            "title": "Pretaglio" },
@@ -29,11 +29,11 @@
   ],
 
   "materiali": [
-    { "slug": "biobased",         "title": "Biobased" },
-    { "slug": "riciclato",        "title": "Riciclato" },
-    { "slug": "biocompostabile",  "title": "Biocompostabile" },
-    { "slug": "vergine",          "title": "Vergine" },
-    { "slug": "resine-biologiche","title": "Resine biologiche" }
+    { "slug": "biobased",          "title": "Biobased" },
+    { "slug": "riciclato",         "title": "Riciclato" },
+    { "slug": "biocompostabile",   "title": "Biocompostabile" },
+    { "slug": "vergine",           "title": "Vergine" },
+    { "slug": "resine-biologiche", "title": "Resine biologiche" }
   ],
 
   "settori": [
@@ -45,16 +45,32 @@
 
   "default_per_famiglia": {
     "buste": {
-      "finiture": [ "fori-areazione", "fustella-a-fagiolo", "fustella-euro", "gancio", "pretaglio", "soffietto" ],
+      "finiture": [ "fori-aerazione", "fustella-fagiolo", "fustella-euro", "gancio", "pretaglio", "soffietto" ],
       "materiali": "*",
       "stampa": "*",
-      "certificazioni": "*"
+      "certificazioni": "*",
+      "dimensioni": [
+        { "label": "Passo minimo",       "valore": "70 mm" },
+        { "label": "Passaggio macchina", "valore": "1.000 mm" }
+      ],
+      "spessore_min": 30,
+      "spessore_max": 150,
+      "quantita_minima": "5.000 pz",
+      "capacita_produttiva": "30.000 pz / gg"
     },
     "copriabiti": {
       "finiture": [],
       "materiali": "*",
       "stampa": "*",
-      "certificazioni": "*"
+      "certificazioni": "*",
+      "dimensioni": [
+        { "label": "Larghezza massima", "valore": "700 cm" },
+        { "label": "Altezza massima",   "valore": "2.100 mm" }
+      ],
+      "spessore_min": 70,
+      "spessore_max": 120,
+      "quantita_minima": "3.000 pz",
+      "capacita_produttiva": "15.000 pz / gg"
     }
   },
 
@@ -89,7 +105,7 @@
   "home": "home",
 
   "pagine": [
-    { "slug": "home",                          "title": "Home" },
+    { "slug": "home",                          "title": "Home", "pattern": "ficus-cergi/home" },
     { "slug": "chi-siamo",                     "title": "Chi siamo",                       "template": "page-editorial" },
     { "slug": "sostenibilita-e-certificazioni","title": "Sostenibilità e certificazioni",  "template": "page-editorial", "parent": "chi-siamo" },
     { "slug": "produzione",                    "title": "Produzione",                      "template": "page-editorial" },

@@ -70,6 +70,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 add_action( 'init', function () {
 	register_block_type( get_theme_file_path( 'blocks/archive-header' ) );
+	register_block_type( get_theme_file_path( 'blocks/breadcrumb' ) );
 } );
 
 // Navigazione principale: bottone toggle + wp_nav_menu (location "primary").
@@ -88,9 +89,9 @@ add_action( 'init', function () {
 						class="site-nav__toggle"
 						aria-expanded="false"
 						aria-controls="site-nav-menu"
-						aria-label="<?php esc_attr_e( 'Apri menu', 'ficus-cergi' ); ?>"
+						data-nav="toggle"
 						type="button"
-					><span></span></button>
+					><span class="site-nav__toggle-text site-nav__toggle-text--open"><?php esc_html_e( 'Menu', 'ficus-cergi' ); ?></span><span class="site-nav__toggle-text site-nav__toggle-text--close"><?php esc_html_e( 'Chiudi', 'ficus-cergi' ); ?></span></button>
 					<?php
 					wp_nav_menu( [
 						'theme_location' => 'primary',
@@ -118,6 +119,24 @@ add_filter( 'render_block_core/navigation', function ( string $html ): string {
 		$html
 	);
 } );
+
+// Voce di menu che punta a un archivio (es. Prodotti): resta attiva anche sui singoli,
+// sulle tassonomie del post type e sulle sottovoci. WP non lo fa da solo.
+add_filter( 'nav_menu_css_class', function ( array $classes, $item ): array {
+	if ( $item->type !== 'post_type_archive' ) return $classes;
+
+	$type   = $item->object;
+	$active = is_singular( $type ) || is_post_type_archive( $type );
+
+	if ( ! $active && is_tax() ) {
+		$taxonomy = get_taxonomy( get_queried_object()->taxonomy );
+		$active   = $taxonomy && in_array( $type, (array) $taxonomy->object_type, true );
+	}
+
+	if ( $active ) $classes[] = 'current-menu-ancestor';
+
+	return $classes;
+}, 10, 2 );
 
 // -- Pulizia <head> ------------------------------------------------------------
 

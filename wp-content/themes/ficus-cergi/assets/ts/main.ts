@@ -12,17 +12,23 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleries()
 })
 
-// -- Navigation mobile toggle -------------------------------------------------
+// -- Navigazione --------------------------------------------------------------
 //
 // Markup generato dal blocco ficus/primary-nav (inc/setup.php):
 //   nav.site-header__nav > button.site-nav__toggle + ul.site-nav__menu
+//   con eventuali li.menu-item-has-children > a + ul.sub-menu
+//
+// Desktop (da 1024px): le sottovoci si aprono con hover e focus, solo CSS.
+// Sotto i 1024px: il bottone "Menu" apre il pannello; ogni voce con sottovoci riceve
+// un chevron (aggiunto qui) che apre il suo elenco.
 //
 // Accessibilita:
-//   - aria-expanded sul bottone comunica lo stato agli screen reader
-//   - display: none (via CSS + .nav-is-open) esclude il menu
-//     dall'accessibility tree quando chiuso
+//   - aria-expanded su bottone e chevron comunica lo stato agli screen reader
 //   - Escape chiude e riporta il focus al bottone
-//   - Click fuori chiude
+//   - click fuori chiude
+//   - a pannello aperto la pagina sotto non scorre (html.nav-open)
+
+const DESKTOP = window.matchMedia('(min-width: 1024px)')
 
 function initNavToggle(): void {
   const btn = document.querySelector<HTMLButtonElement>('.site-nav__toggle')
@@ -32,28 +38,73 @@ function initNavToggle(): void {
   const menu = document.getElementById('site-nav-menu')
   if (!nav || !menu) return
 
-  const open = (): void => {
-    btn.setAttribute('aria-expanded', 'true')
-    nav.classList.add('nav-is-open')
-    menu.querySelector<HTMLElement>('a')?.focus()
-  }
+  initSubmenuToggles(menu)
 
-  const close = (): void => {
-    btn.setAttribute('aria-expanded', 'false')
-    nav.classList.remove('nav-is-open')
-    btn.focus()
+  const setOpen = (open: boolean): void => {
+    btn.setAttribute('aria-expanded', String(open))
+    nav.classList.toggle('nav-is-open', open)
+    document.documentElement.classList.toggle('nav-open', open)
+
+    if (!open) {
+      menu.querySelectorAll<HTMLElement>('.menu-item-has-children.is-open').forEach(closeSubmenu)
+    }
   }
 
   btn.addEventListener('click', () => {
-    btn.getAttribute('aria-expanded') === 'true' ? close() : open()
+    setOpen(btn.getAttribute('aria-expanded') !== 'true')
   })
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('nav-is-open')) close()
+    if (e.key !== 'Escape') return
+
+    // Prima le sottovoci aperte (desktop), poi il pannello
+    const openItems = menu.querySelectorAll<HTMLElement>('.menu-item-has-children.is-open')
+    if (openItems.length) {
+      openItems.forEach(closeSubmenu)
+      return
+    }
+
+    if (nav.classList.contains('nav-is-open')) {
+      setOpen(false)
+      btn.focus()
+    }
   })
 
   document.addEventListener('click', (e) => {
-    if (nav.classList.contains('nav-is-open') && !nav.contains(e.target as Node)) close()
+    if (!nav.contains(e.target as Node)) {
+      if (nav.classList.contains('nav-is-open')) setOpen(false)
+      menu.querySelectorAll<HTMLElement>('.menu-item-has-children.is-open').forEach(closeSubmenu)
+    }
+  })
+
+  // Tornando a desktop il pannello mobile non ha piu senso
+  DESKTOP.addEventListener('change', (e) => {
+    if (e.matches) setOpen(false)
+  })
+}
+
+function closeSubmenu(item: HTMLElement): void {
+  item.classList.remove('is-open')
+  item.querySelector<HTMLButtonElement>(':scope > .submenu-toggle')?.setAttribute('aria-expanded', 'false')
+}
+
+function initSubmenuToggles(menu: HTMLElement): void {
+  menu.querySelectorAll<HTMLElement>('.menu-item-has-children').forEach((item) => {
+    const link = item.querySelector<HTMLAnchorElement>(':scope > a')
+    if (!link) return
+
+    const toggle = document.createElement('button')
+    toggle.type = 'button'
+    toggle.className = 'submenu-toggle'
+    toggle.setAttribute('aria-expanded', 'false')
+    toggle.setAttribute('aria-label', `Mostra le sottovoci di ${link.textContent?.trim() ?? 'questa voce'}`)
+    link.after(toggle)
+
+    toggle.addEventListener('click', () => {
+      const open = !item.classList.contains('is-open')
+      item.classList.toggle('is-open', open)
+      toggle.setAttribute('aria-expanded', String(open))
+    })
   })
 }
 

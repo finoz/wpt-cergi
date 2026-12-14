@@ -16,6 +16,12 @@
  *   core/gallery                                            -> carousel, carousel-arrows, carousel-dots, grid-lightbox
  *   core/paragraph, core/heading, core/group, core/columns  -> reading-width
  *
+ * Struttura editoriale (home e pagine), stili in assets/scss/blocks/_editorial.scss:
+ *   core/group     -> section, section-header, band, hero, meta-row, split, cells
+ *   core/paragraph -> label, big-number
+ *   core/gallery   -> slider (contatore e frecce)
+ * Il blocco cergi/entry-list registra i suoi stili (rows, cells, cards) in inc/data/entry-list.php.
+ *
  * Le gallery usano Swiper: comportamento in assets/ts/components/gallery.ts,
  * stili in assets/scss/blocks/_images-and-galleries.scss.
  *
@@ -105,6 +111,28 @@ add_action( 'init', function () {
 	register_block_style( 'core/gallery', [
 		'name'  => 'grid-lightbox',
 		'label' => __( 'Griglia + Lightbox', 'ficus-cergi' ),
+	] );
+
+	// --- STRUTTURA EDITORIALE (home e pagine) ---
+	// Etichette in italiano: il sito e solo italiano.
+	foreach ( [
+		'section'        => 'Sezione',
+		'section-header' => 'Intestazione di sezione',
+		'band'           => 'Fascia a tutta larghezza',
+		'hero'           => 'Hero',
+		'meta-row'       => 'Riga alta',
+		'split'          => 'Testo e azioni',
+		'cells'          => 'Celle dati',
+	] as $name => $label ) {
+		register_block_style( 'core/group', [ 'name' => $name, 'label' => $label ] );
+	}
+
+	register_block_style( 'core/paragraph', [ 'name' => 'label',      'label' => 'Etichetta' ] );
+	register_block_style( 'core/paragraph', [ 'name' => 'big-number', 'label' => 'Numero grande' ] );
+
+	register_block_style( 'core/gallery', [
+		'name'  => 'slider',
+		'label' => 'Slider con contatore',
 	] );
 
 	// --- READING WIDTH (testo e contenuto) ---
