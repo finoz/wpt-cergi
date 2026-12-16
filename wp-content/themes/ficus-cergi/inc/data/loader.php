@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/queries.php';
 require_once __DIR__ . '/product.php';
+require_once __DIR__ . '/validation.php';
 require_once __DIR__ . '/entry-list.php';
 require_once __DIR__ . '/seed.php'; // strumento dati di esempio, non esiste in produzione
 

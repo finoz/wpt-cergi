@@ -19,6 +19,9 @@ require_once get_theme_file_path( 'inc/data/loader.php' );
 // Aggiornamento automatico da GitHub Release (vedi README per la procedura).
 // Lo slug 'ficus-cergi' deve coincidere con il nome della cartella del tema.
 add_action( 'after_setup_theme', function () {
+	// Solo in produzione: in locale e su UAT il codice arriva dal deploy, non dalle release.
+	if ( wp_get_environment_type() !== 'production' ) return;
+
 	new Ficus_GitHub_Updater(
 		'ficus-cergi',
 		'finoz/wpt-cergi',

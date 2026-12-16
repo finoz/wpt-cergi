@@ -6,15 +6,16 @@
  * leggendo inc/data/seed/cergi.json. Le relazioni (prodotto -> settori e materiali) sono
  * risolte per slug, quindi funzionano su qualsiasi database.
  *
- * - Non esiste in produzione (WP_ENVIRONMENT_TYPE = production): niente da disattivare online.
+ * - Esiste solo in locale (WP_ENVIRONMENT_TYPE = local, impostato da docker-compose): su UAT e in
+ *   produzione non c'e, cosi non puo sovrascrivere i contenuti inseriti dal cliente.
  * - Si puo rilanciare: i contenuti gia presenti non vengono toccati, a meno di spuntare
- *   "Aggiorna". I termini e il menu non vengono mai sovrascritti.
+ *   "Aggiorna". Il menu non viene mai sovrascritto; dei termini si aggiorna solo la descrizione.
  * - I testi sono segnaposto: il cliente fornisce quelli veri. Nessuna immagine.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-if ( wp_get_environment_type() === 'production' ) return;
+if ( wp_get_environment_type() !== 'local' ) return;
 
 add_action( 'admin_menu', function () {
 	add_management_page(
@@ -75,7 +76,7 @@ function cergi_seed_run( bool $update ): array {
 	$terms = [];
 	foreach ( [ 'famiglie' => 'famiglia', 'finiture' => 'finitura', 'stampa' => 'stampa', 'certificazioni' => 'certificazione' ] as $key => $tax ) {
 		foreach ( $data[ $key ] ?? [] as $item ) {
-			$terms[ $tax ][ $item['slug'] ] = cergi_seed_term( $tax, $item, $log );
+			$terms[ $tax ][ $item['slug'] ] = cergi_seed_term( $tax, $item, $update, $log );
 		}
 	}
 
@@ -84,16 +85,31 @@ function cergi_seed_run( bool $update ): array {
 	foreach ( [ 'materiali' => 'materiale', 'settori' => 'settore' ] as $key => $type ) {
 		foreach ( $data[ $key ] ?? [] as $order => $item ) {
 			$item['order'] = $order;
-			[ $id ] = cergi_seed_post( $type, $item, $update, $log );
+			[ $id, $apply ] = cergi_seed_post( $type, $item, $update, $log );
 			$ids[ $type ][ $item['slug'] ] = $id;
+
+			// Note tecniche e normative dei materiali (campo ACF su materiale)
+			if ( $id && $apply && ! empty( $item['note_tecniche'] ) ) {
+				function_exists( 'update_field' )
+					? update_field( 'field_materiale_note_tecniche', $item['note_tecniche'], $id )
+					: update_post_meta( $id, 'note_tecniche', $item['note_tecniche'] );
+			}
 		}
 	}
 
 	// 3. Prodotti
 	$defaults = $data['default_per_famiglia'] ?? [];
+	$prefixes = array_column( $data['famiglie'] ?? [], 'prefisso', 'slug' );
+	$counters = [];
 	foreach ( $data['prodotti'] ?? [] as $order => $item ) {
 		$item          = array_merge( $defaults[ $item['famiglia'] ] ?? [], $item );
 		$item['order'] = $order;
+
+		// Codice modello: prefisso della famiglia + numero d'ordine nella famiglia (B-001, B-002...),
+		// oppure "codice" esplicito nel JSON. Il contatore avanza anche per i prodotti gia presenti.
+		$family_slug              = $item['famiglia'];
+		$counters[ $family_slug ] = ( $counters[ $family_slug ] ?? 0 ) + 1;
+		$code                     = $item['codice'] ?? ( $prefixes[ $family_slug ] ?? '' ) . '-' . str_pad( (string) $counters[ $family_slug ], 3, '0', STR_PAD_LEFT );
 
 		[ $id, $apply ] = cergi_seed_post( 'prodotto', $item, $update, $log );
 		if ( ! $id || ! $apply ) continue;
@@ -112,14 +128,17 @@ function cergi_seed_run( bool $update ): array {
 			cergi_seed_prodotto_field( $key, $related, $id );
 		}
 
+		cergi_seed_prodotto_field( 'codice', $code, $id );
 		cergi_seed_prodotto_field( 'sottotitolo', $item['sottotitolo'] ?? cergi_seed_default( 'sottotitolo' ), $id );
 
 		// Specifiche: dal JSON (default per famiglia o valori del prodotto)
 		foreach ( [ 'spessore_min', 'spessore_max', 'quantita_minima', 'capacita_produttiva' ] as $name ) {
 			if ( isset( $item[ $name ] ) ) cergi_seed_prodotto_field( $name, $item[ $name ], $id );
 		}
-		if ( ! empty( $item['dimensioni'] ) ) {
-			cergi_seed_prodotto_field( 'dimensioni', $item['dimensioni'], $id );
+		// Righe del prodotto, poi quelle comuni alla famiglia (dimensioni_extra: vincoli di macchina)
+		$rows = array_merge( $item['dimensioni'] ?? [], $item['dimensioni_extra'] ?? [] );
+		if ( $rows ) {
+			cergi_seed_prodotto_field( 'dimensioni', $rows, $id );
 		}
 	}
 
@@ -153,11 +172,18 @@ function cergi_seed_run( bool $update ): array {
 /**
  * Crea un termine se non esiste. Mai sovrascritto.
  */
-function cergi_seed_term( string $tax, array $item, array &$log ): int {
+function cergi_seed_term( string $tax, array $item, bool $update, array &$log ): int {
 	$existing = get_term_by( 'slug', $item['slug'], $tax );
-	if ( $existing ) return (int) $existing->term_id;
+	if ( $existing ) {
+		// Il titolo non cambia mai; la descrizione (testo introduttivo) si aggiorna con "Aggiorna".
+		if ( $update && isset( $item['description'] ) ) {
+			wp_update_term( $existing->term_id, $tax, [ 'description' => $item['description'] ] );
+			$log[] = "~ {$tax} {$item['slug']}";
+		}
+		return (int) $existing->term_id;
+	}
 
-	$result = wp_insert_term( $item['title'], $tax, [ 'slug' => $item['slug'] ] );
+	$result = wp_insert_term( $item['title'], $tax, [ 'slug' => $item['slug'], 'description' => $item['description'] ?? '' ] );
 	if ( is_wp_error( $result ) ) {
 		$log[] = "! {$tax} {$item['slug']}: " . $result->get_error_message();
 		return 0;
@@ -183,11 +209,11 @@ function cergi_seed_post( string $type, array $item, bool $update, array &$log )
 
 	$args = [
 		'post_type'    => $type,
-		'post_status'  => 'publish',
+		'post_status'  => $item['status'] ?? 'publish',
 		'post_title'   => $item['title'],
 		'post_name'    => $item['slug'],
 		'post_excerpt' => $item['excerpt'] ?? cergi_seed_default( 'excerpt' ),
-		'post_content' => cergi_seed_pattern( $item['pattern'] ?? '' ) ?: ( $item['content'] ?? cergi_seed_content() ),
+		'post_content' => cergi_seed_pattern( $item['pattern'] ?? '' ) ?: ( isset( $item['content'] ) ? cergi_seed_blocks( $item['content'] ) : cergi_seed_content() ),
 		'menu_order'   => $item['order'] ?? 0,
 	];
 
@@ -317,6 +343,36 @@ function cergi_seed_pattern( string $slug ): string {
 	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
 
 	return is_array( $pattern ) ? (string) ( $pattern['content'] ?? '' ) : '';
+}
+
+/**
+ * Testo semplice -> blocchi. Paragrafi separati da una riga vuota; "## " e "### " a inizio paragrafo = titoli H2 e H3; righe che iniziano con "- " = elenco.
+ * Se il testo contiene gia blocchi (<!-- wp:) resta com'e.
+ */
+function cergi_seed_blocks( string $text ): string {
+	if ( str_contains( $text, '<!-- wp:' ) ) return $text;
+
+	$blocks = [];
+	foreach ( (array) preg_split( '/\n\s*\n/', trim( $text ) ) as $chunk ) {
+		$chunk = trim( $chunk );
+		if ( $chunk === '' ) continue;
+
+		if ( str_starts_with( $chunk, '- ' ) ) {
+			$items = array_map(
+				fn( $line ) => "<!-- wp:list-item -->\n<li>" . esc_html( trim( substr( trim( $line ), 2 ) ) ) . "</li>\n<!-- /wp:list-item -->",
+				preg_split( '/\n/', $chunk )
+			);
+			$blocks[] = "<!-- wp:list -->\n<ul class=\"wp-block-list\">" . implode( '', $items ) . "</ul>\n<!-- /wp:list -->";
+		} elseif ( str_starts_with( $chunk, '### ' ) ) {
+			$blocks[] = "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">" . esc_html( substr( $chunk, 4 ) ) . "</h3>\n<!-- /wp:heading -->";
+		} elseif ( str_starts_with( $chunk, '## ' ) ) {
+			$blocks[] = "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( substr( $chunk, 3 ) ) . "</h2>\n<!-- /wp:heading -->";
+		} else {
+			$blocks[] = "<!-- wp:paragraph -->\n<p>" . esc_html( $chunk ) . "</p>\n<!-- /wp:paragraph -->";
+		}
+	}
+
+	return implode( "\n\n", $blocks );
 }
 
 function cergi_seed_content(): string {

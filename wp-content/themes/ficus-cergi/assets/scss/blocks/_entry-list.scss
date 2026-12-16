@@ -24,8 +24,10 @@
 		transition: background-color var(--wp--custom--transition, 150ms ease);
 	}
 
-	&__arrow::before {
-		content: '→';
+	&__arrow .icon {
+		display: block;
+		width: 2rem;
+		height: 2rem;
 	}
 
 	&__icon .icon {

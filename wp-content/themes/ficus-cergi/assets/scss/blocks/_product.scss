@@ -127,6 +127,12 @@
 
 .product-specs {
 	border-bottom: var(--line);
+
+	// Desktop: restano in vista mentre scorre la galleria, sotto l'header (non a top: 0)
+	@media (min-width: 1024px) {
+		position: sticky;
+		top: calc(var(--header-h) + var(--admin-bar-h) + 2.4rem);
+	}
 }
 
 .spec-grid {

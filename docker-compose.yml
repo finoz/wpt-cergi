@@ -18,9 +18,29 @@ services:
         define('WP_ENVIRONMENT_TYPE', 'local');
     volumes:
       - ./wp-content/themes/ficus-cergi:/var/www/html/wp-content/themes/ficus-cergi
+      - ../wpp-fnz-forms:/var/www/html/wp-content/plugins/fnz-forms
       # Plugin (ACF Pro) e upload restano in locale, fuori dal git, e sopravvivono a "docker compose down"
       - ./wp-content/plugins:/var/www/html/wp-content/plugins
       - ./wp-content/uploads:/var/www/html/wp-content/uploads
+    networks:
+      - cergi
+
+  # WP-CLI: non parte con "docker compose up". Uso: docker compose run --rm wpcli <comando>
+  # (es. wpcli plugin list). Usato anche da bin/db-export.sh.
+  wpcli:
+    image: wordpress:cli
+    profiles: ["tools"]
+    depends_on:
+      - db
+      - wordpress
+    volumes_from:
+      - wordpress
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: ${DB_USER:-wp}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-wp}
+      WORDPRESS_DB_NAME: ${DB_NAME:-cergi}
     networks:
       - cergi
 

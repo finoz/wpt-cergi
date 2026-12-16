@@ -4,7 +4,7 @@
  *
  * Convenzione: assets/icons/{gruppo}/{nome}.svg, con gli stessi nomi del file Figma
  * (icon/materiali/biobased -> assets/icons/materiali/biobased.svg).
- * Gruppi: materiali, finiture, settori, specifiche, interfaccia.
+ * Gruppi: materiali, finiture, settori, specifiche, ui.
  *
  * Il nome file e lo slug del contenuto: l'icona di un termine o di un post si ricava
  * dallo slug, senza campi in admin (es. finitura "zip" -> finiture/zip).
@@ -13,7 +13,7 @@
  * controlla da CSS. I file sono del tema (fidati): l'SVG viene stampato cosi com'e.
  *
  *   echo ficus_icon( 'settori/moda' );
- *   echo ficus_icon( 'interfaccia/info', [ 'label' => 'Informazioni', 'class' => 'is-small' ] );
+ *   echo ficus_icon( 'specifiche/info', [ 'label' => 'Informazioni', 'class' => 'is-small' ] );
  *
  * Se il file non esiste ritorna stringa vuota: nessun errore, nessuna icona.
  */

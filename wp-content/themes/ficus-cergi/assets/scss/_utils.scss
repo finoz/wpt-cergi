@@ -1,26 +1,31 @@
-// Utility: classi di visibilita responsive
+// Utility: visibilita responsive
 //
 // .hide-from-{bp}  -> display: none da quel breakpoint in su (min-width)
 // .hide-until-{bp} -> display: none sotto quel breakpoint (max-width)
+//
+// I breakpoint sono numeri scritti qui e nelle media query del resto del CSS: le variabili CSS
+// non funzionano dentro @media. Sono gli stessi del design: 768 (tablet) e 1024 (desktop).
 
-$breakpoints: (
-    'tablet':    768px,
-    'reading':   1032px,
-    'landscape': 1024px,
-    'content':   1280px,
-    'wide':      1440px,
-);
+.hide-from-tablet {
+	@media (min-width: 768px) {
+		display: none !important;
+	}
+}
 
-@each $name, $value in $breakpoints {
-    .hide-from-#{$name} {
-        @media (min-width: $value) {
-            display: none !important;
-        }
-    }
+.hide-from-desktop {
+	@media (min-width: 1024px) {
+		display: none !important;
+	}
+}
 
-    .hide-until-#{$name} {
-        @media (max-width: calc($value - 1px)) {
-            display: none !important;
-        }
-    }
+.hide-until-tablet {
+	@media (max-width: 767px) {
+		display: none !important;
+	}
+}
+
+.hide-until-desktop {
+	@media (max-width: 1023px) {
+		display: none !important;
+	}
 }

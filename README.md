@@ -95,7 +95,9 @@ wpt-cergi/
   `color/grey-600` e `--color--grey-600`, `space/24` e `--spacing--24`.
 - Un mixin per ogni stile testo del Figma in `_typography.scss`:
   `@use 'typography' as t;` poi `@include t.card-title;`.
-- Le misure del grid sono variabili Sass in cima a `_layout.scss` e vanno tenute uguali a `theme.json`.
+- Nessuna variabile Sass per i valori di design: le misure del grid vengono da `theme.json` (content-size,
+  wide-size, `custom.reading-size`) tramite variabili CSS (`--grid-*`, `--site-padding`, `--header-h`).
+  I breakpoint (768 e 1024) restano numeri scritti nelle media query: le variabili CSS non funzionano in `@media`.
 - Un file SCSS per contesto; `blocks/` ha un file per ogni core block personalizzato.
 - Prefisso `ficus_` per la base riusabile, `cergi_` per il codice specifico del progetto.
 
@@ -114,6 +116,45 @@ CSS in `assets/scss/blocks/_editorial.scss` e `_entry-list.scss`.
 
 I **pattern** in `patterns/` (categoria "Cergi") mettono insieme le sezioni della home; "Home completa"
 le include tutte. Colori di sfondo e testo si scelgono dalla palette del tema.
+
+## Ambienti: locale, UAT, produzione
+
+| | Locale | UAT | Produzione |
+|---|---|---|---|
+| `WP_ENVIRONMENT_TYPE` | `local` (impostato da docker-compose) | `staging` | `production` |
+| Codice | git | deploy da VS Code (ftp-kr) | updater da GitHub Release |
+| Dati di esempio (Strumenti) | si | no | no |
+| Updater GitHub | no | no | si |
+| Indicizzazione | - | bloccata | consentita |
+
+Il UAT non e una copia usa e getta: **diventa la produzione** al momento del lancio. Il contenuto
+inserito dal cliente vive li e non torna mai piu da locale: una volta partito il data entry, il
+database si sposta solo da UAT verso locale (per provare), mai da locale verso UAT.
+
+Nel `wp-config.php` del server:
+
+```php
+define( 'WP_ENVIRONMENT_TYPE', 'staging' );   // 'production' al lancio
+define( 'WP_DEBUG', false );
+define( 'ACF_PRO_LICENSE', '...' );           // chiave ACF Pro (verificare che la licenza copra il dominio)
+```
+
+**Primo caricamento del database su UAT**
+
+```bash
+# 1. Dump locale con gli URL gia sostituiti (non tocca il db locale)
+bin/db-export.sh https://uat.cergi.it
+
+# 2. Su UAT: WordPress installato, tema e ACF Pro caricati; importa dist-db/cergi-*.sql
+#    (phpMyAdmin / Adminer / mysql), poi cambia la password dell'admin.
+#    Il prefisso delle tabelle deve essere lo stesso (wp_).
+```
+
+Il tema va caricato con ftp-kr ignorando `.vite-dev`, `node_modules`, `.git`, `assets/scss`, `assets/ts`
+e i file di build (`package*.json`, `vite.config.ts`, `tsconfig.json`), ma **non** `assets/dist`:
+prima di caricare `npm run build`.
+
+WP-CLI in locale: `docker compose run --rm wpcli <comando>`.
 
 ## Rilascio e aggiornamenti automatici
 

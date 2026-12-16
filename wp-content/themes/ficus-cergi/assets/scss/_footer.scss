@@ -1,10 +1,16 @@
 // Footer - base neutra. Struttura in parts/footer.html.
 
+// Fascia scura a tutta larghezza (Figma: fondo ink, testo bianco). Serve al logo bianco.
+footer.wp-block-template-part {
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--paper);
+}
+
 .site-footer {
 	width: 100%;
 	max-width: var(--grid-wide);
 	margin-inline: auto;
-	margin-top: var(--space-l);
+	// niente margine sopra: la fascia scura segue direttamente il contenuto
 	padding-inline: var(--site-padding);
 	padding-block: var(--space-m);
 

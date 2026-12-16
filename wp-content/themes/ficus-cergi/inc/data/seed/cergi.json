@@ -1,9 +1,13 @@
 {
   "famiglie": [
-    { "slug": "buste",      "title": "Buste" },
-    { "slug": "copriabiti", "title": "Copriabiti" },
-    { "slug": "bobine",     "title": "Bobine" },
-    { "slug": "accessori",  "title": "Accessori" }
+    { "slug": "buste", "title": "Buste", "prefisso": "B",
+      "description": "Produciamo buste flessibili personalizzate per il settore moda e l'industria. Dall'estrusione alla stampa fino alla saldatura, gestiamo internamente ogni fase per offrire soluzioni con zip, patella, cursori e ganci su misura." },
+    { "slug": "copriabiti", "title": "Copriabiti", "prefisso": "C",
+      "description": "Realizziamo copriabiti su misura confezionati in scatola, studiati per la moda. Offriamo soluzioni a taglio dritto per pantaloni e sagomate per capispalla, garantendo massima protezione, tenuta e una presentazione elegante del capo" },
+    { "slug": "bobine", "title": "Bobine", "prefisso": "BO",
+      "description": "Realizziamo bobine in PE su misura per il packaging, dalle versioni tubolari e soffiettate alle configurazioni in foglia e monopiegate. Soluzioni ad alta resistenza per ottimizzare il confezionamento e la protezione dei capi." },
+    { "slug": "accessori", "title": "Accessori", "prefisso": "A",
+      "description": "Progettiamo maniglie rigide ad asta per il packaging moda. Soluzioni con impugnature ergonomiche, ganci integrati e perni di ancoraggio, concepite per assicurare stabilità strutturale, facilità di trasporto ed un'elegante resa espositiva" }
   ],
 
   "finiture": [
@@ -29,87 +33,231 @@
   ],
 
   "materiali": [
-    { "slug": "biobased",          "title": "Biobased" },
-    { "slug": "riciclato",         "title": "Riciclato" },
-    { "slug": "biocompostabile",   "title": "Biocompostabile" },
-    { "slug": "vergine",           "title": "Vergine" },
-    { "slug": "resine-biologiche", "title": "Resine biologiche" }
+    { "slug": "biobased", "excerpt": "Film in polietilene da materie prime di origine biologica, per packaging flessibile a minore impatto ambientale.", "content": "Il biobased è un polietilene ottenuto, in tutto o in parte, da materie prime di origine biologica invece che fossile. Cergi lo estrude internamente e lo lavora con lo stesso ciclo degli altri materiali: stampa flessografica fino a 4 colori, saldatura e applicazione di accessori.\n\nÈ indicato per buste, copriabiti e bobine, su misura per dimensioni e spessore.",          "title": "Biobased" },
+    { "slug": "riciclato",         "title": "Riciclato (PIR e PWR)",
+      "excerpt": "Polietilene rigenerato da recupero industriale e post-consumo per soluzioni di imballaggio flessibile ad alte prestazioni ed ecologiche.",
+      "content": "Il materiale riciclato rappresenta una risposta concreta ai principi dell'economia circolare, valorizzando gli scarti industriali (PIR) e il post-consumo (PWR). Grazie al know-how maturato in oltre sei decenni di attività B2B, controlliamo direttamente ogni fase produttiva: dall'estrusione di film rigenerati alla stampa flessografica, fino alla saldatura e all'applicazione di accessori. La formulazione garantisce elevata tenuta strutturale e un'estetica curata, offrendo alle aziende del fashion e del packaging industriale una scelta responsabile per ridurre il consumo di risorse vergini.",
+      "note_tecniche": "Prodotto in conformità con gli standard UNI EN 15343 per la tracciabilità del riciclo della plastica e la determinazione del contenuto di riciclato." },
+    { "slug": "biocompostabile", "excerpt": "Film biocompostabile per imballaggi flessibili pensati per chiudere il ciclo con il compostaggio.", "content": "I materiali biocompostabili sono pensati per essere avviati al compostaggio a fine vita. Cergi li lavora nel proprio ciclo produttivo, dall'estrusione alla stampa flessografica fino alla saldatura.\n\nTra le certificazioni indicate per i prodotti ci sono CSI e OK Compost. È indicato per molte buste, per i copriabiti e per le bobine: la scheda di ogni prodotto riporta i materiali compatibili.",   "title": "Biocompostabile" },
+    { "slug": "vergine", "excerpt": "Film estruso da granulo vergine di polietilene, per bobine tubolari, in foglia e monopiegate.", "content": "Film estruso internamente da granulo vergine di polietilene, con stampa flessografica fino a 4 colori e opzioni di colorazione e additivazione. Nelle schede prodotto è indicato per le bobine tubolari soffiettate e per le bobine in foglia e monopiegate.",           "title": "Vergine" },
+    { "slug": "resine-biologiche", "excerpt": "Film realizzato con resine di origine biologica per packaging flessibile a minore impatto ambientale.", "content": "Film estruso con resine di origine biologica, lavorato nello stesso ciclo produttivo di Cergi: estrusione, stampa flessografica fino a 4 colori, saldatura e accessori.\n\nÈ indicato per molte buste e per i copriabiti: la scheda di ogni prodotto riporta i materiali compatibili.", "title": "Resine biologiche" }
   ],
 
   "settori": [
-    { "slug": "moda",         "title": "Moda" },
-    { "slug": "utensileria",  "title": "Utensileria e Aftermarket" },
-    { "slug": "promozionale", "title": "Promozionale" },
-    { "slug": "imballaggio",  "title": "Imballaggio" }
+    { "slug": "moda", "title": "Moda",
+      "excerpt": "Soluzioni di packaging flessibile su misura per l'abbigliamento, progettate per proteggere e valorizzare le collezioni fashion",
+      "content": "## Protezione su misura per la moda\n\nNel settore del fashion, l’integrità di ogni singolo capo è una priorità assoluta. Cergi sviluppa polybags e copriabiti progettati per accompagnare le creazioni dei grandi marchi in ogni passaggio della filiera post-produttiva: dal finissaggio, allo stoccaggio nei poli logistici, fino alla consegna nei punti vendita. Le nostre soluzioni assicurano una barriera efficace contro polvere, umidità e raggi UV, preservando la stiratura e la brillantezza delle fibre più delicate. Accanto alla logistica tradizionale, le buste Cergi trovano impiego anche nel canale e-commerce come imballaggi da spedizione per capi d’abbigliamento, campionari e pezze di tessuto. Una busta custom, personalizzata con stampa ad alta definizione e realizzata in formulazioni monomateriale può evitare il sovraimballaggio e favorire riciclabilità e riutilizzo." },
+    { "slug": "utensileria", "title": "Utensileria e Aftermarket",
+      "excerpt": "Buste ad alta resistenza per utensili, ricambi e minuterie, con ganci rinforzati, fori euro e chiusure richiudibili.",
+      "content": "## Resistenza ed esposizione su misura per l’utensileria\n\nNel settore dell’utensileria, le buste devono garantire la massima resistenza, assicurando al contempo un’ottima visibilità a scaffale. Cergi sviluppa buste ad alta resistenza progettate per accompagnare utensili, ricambi e minuterie in ogni passaggio della distribuzione: dal confezionamento allo stoccaggio a magazzino, fino all’esposizione nei punti vendita. Le nostre soluzioni sono realizzate con film a spessore per contrastare pesi elevati, strappi e perforazioni dovute a bordi metallici o irregolari, integrando direttamente in fase produttiva ganci rinforzati, fori euroslot e chiusure sigillanti o richiudibili. Accanto alla tenuta strutturale, le buste Cergi assicurano una barriera efficace contro polvere, umidità e agenti esterni, preservando l’integrità dei componenti e facilitando l’identificazione immediata del prodotto. Le buste personalizzate con stampa e realizzata con materiali riciclati in formulazioni monomateriale - complete di ganci e chiusure compatibili - ottimizzano gli ingombri e favoriscono la piena riciclabilità a fine vita." },
+    { "slug": "promozionale", "title": "Promozionale",
+      "excerpt": "Buste personalizzate ad alta trasparenza per gadget e articoli promozionali, con stampa ad alta definizione.",
+      "content": "## Impatto visivo e praticità su misura per il settore promozionale\n\nNel mondo del promozionale il packaging è parte integrante della brand experience. Cergi sviluppa buste personalizzate progettate per accompagnare e valorizzare gadget, articoli promozionali, omaggi, in ogni fase della distribuzione: dal confezionamento alla logistica, fino alla consegna diretta al cliente o all’esposizione nei punti vendita. Le nostre soluzioni sono realizzate con film ad alta trasparenza o finiture speciali per esaltare il contenuto ed evitare graffi, polvere e segni di usura durante la movimentazione. Una busta custom per articoli promozionali, personalizzata con stampa ad alta definizione e realizzata in formulazioni monomateriale, valorizza il gadget evitando il sovraimballaggio e favorendo riutilizzo e riciclabilità." },
+    { "slug": "imballaggio", "title": "Imballaggio",
+      "excerpt": "Bobine su misura per proteggere articoli voluminosi o fuori formato, dal confezionamento alla spedizione.",
+      "content": "## Protezione flessibile su misura per l’imballaggio\n\nNel settore degli imballaggi le bobine fungono da protezione per articoli voluminosi o fuori formato. Cergi sviluppa bobine per accompagnare tessuti, tappeti, rotoli e manufatti di ogni dimensione in ogni fase della movimentazione: dal confezionamento in reparto, allo stoccaggio a magazzino, fino alla spedizione. Le nostre soluzioni assicurano una barriera efficace contro polvere, umidità e agenti esterni, preservando l’integrità e la pulizia dei materiali lungo tutta la filiera logistica. Una bobina custom, personalizzata con stampa ad alta definizione e realizzata con materiali riciclati in formulazioni monomateriale, consente di ottimizzare i consumi di film tagliando solo la quantità necessaria e favorendo la piena riciclabilità a fine vita." }
   ],
 
   "default_per_famiglia": {
     "buste": {
       "finiture": [ "fori-aerazione", "fustella-fagiolo", "fustella-euro", "gancio", "pretaglio", "soffietto" ],
-      "materiali": "*",
       "stampa": "*",
       "certificazioni": "*",
-      "dimensioni": [
+      "dimensioni_extra": [
         { "label": "Passo minimo",       "valore": "70 mm" },
         { "label": "Passaggio macchina", "valore": "1.000 mm" }
       ],
-      "spessore_min": 30,
-      "spessore_max": 150,
       "quantita_minima": "5.000 pz",
       "capacita_produttiva": "30.000 pz / gg"
     },
     "copriabiti": {
       "finiture": [],
-      "materiali": "*",
       "stampa": "*",
       "certificazioni": "*",
-      "dimensioni": [
-        { "label": "Larghezza massima", "valore": "700 cm" },
-        { "label": "Altezza massima",   "valore": "2.100 mm" }
-      ],
-      "spessore_min": 70,
-      "spessore_max": 120,
       "quantita_minima": "3.000 pz",
       "capacita_produttiva": "15.000 pz / gg"
+    },
+    "bobine": {
+      "finiture": [ "microforatura", "refilatura", "additivo-anti-uv", "additivo-opacizzante" ],
+      "stampa": "*",
+      "certificazioni": "*",
+      "quantita_minima": "50 kg"
+    },
+    "accessori": {
+      "finiture": [],
+      "stampa": [],
+      "certificazioni": []
     }
   },
 
   "prodotti": [
-    { "slug": "busta-a-bocca-aperta", "title": "Busta a bocca aperta", "famiglia": "buste",
+    { "codice": "B-001", "slug": "buste-a-bocca-aperta", "title": "Buste a bocca aperta", "famiglia": "buste",
+      "excerpt": "Buste a bocca aperta con saldatura a filo o a piattina, ideale per il confezionamento del settore moda e industriale.",
+      "sottotitolo": "Buste a bocca aperta per il fashion: protezione, design e versatilità. Scegli tra saldatura a cuneo o piattina, soffietti e maniglia a fagiolo. Su misura per dimensioni, spessore e grafica con la qualità di una filiera interna da 60 anni.",
+      "content": "Le buste presentano fondo chiuso e sommità aperta, con la possibilità di scegliere tra saldatura a cuneo (a filo), dal profilo discreto ed elegante, e saldatura a piattina, studiata per offrire maggiore resistenza ai carichi elevati. L'integrazione di soffietti di fondo permette al packaging di espandersi in fase di riempimento, mentre l'inserimento della maniglia a fagiolo fustellata coniuga la capacità volumetrica alla praticità del trasporto manuale. Un prodotto affidabile e versatile, sviluppato su misura per le esigenze del settore fashion e retail. Grazie al presidio integrato di tutto il ciclo produttivo le buste sono interamente personalizzabili per dimensioni, spessore e layout grafico.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "6 cm" }, { "label": "Lato massimo", "valore": "98 cm" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
       "settori": [ "moda", "promozionale", "imballaggio" ] },
-    { "slug": "busta-con-zip", "title": "Busta con zip", "famiglia": "buste",
-      "settori": [ "moda", "utensileria", "promozionale" ] },
-    { "slug": "busta-con-cursore", "title": "Busta con cursore", "famiglia": "buste",
-      "settori": [ "moda", "promozionale" ] },
-    { "slug": "busta-con-cerniera-maxi", "title": "Busta con cerniera maxi o maniglia", "famiglia": "buste",
-      "settori": [ "utensileria" ] },
-    { "slug": "busta-con-patella", "title": "Busta con patella", "famiglia": "buste",
-      "settori": [ "moda" ] },
-    { "slug": "busta-con-patella-rivoltata-e-soffietto", "title": "Busta con patella rivoltata e soffietto", "famiglia": "buste",
-      "settori": [ "moda" ] },
-    { "slug": "busta-con-saldatura-longitudinale-e-foro-euro", "title": "Busta con saldatura longitudinale e foro euro", "famiglia": "buste",
-      "settori": [ "utensileria", "promozionale" ] },
-    { "slug": "busta-con-gancio-o-maniglia", "title": "Busta con gancio o maniglia", "famiglia": "buste",
-      "settori": [ "promozionale" ] },
-    { "slug": "busta-con-gancio-doppio", "title": "Busta con gancio doppio", "famiglia": "buste",
-      "settori": [ "utensileria" ] },
-    { "slug": "busta-copri-pioggia", "title": "Busta copri pioggia", "famiglia": "buste",
+
+    { "codice": "B-002", "slug": "buste-con-cerniera-a-pressione", "title": "Buste con cerniera a pressione", "famiglia": "buste",
+      "excerpt": "Buste con cerniera mini richiudibile a pressione su misura per la moda. Produttori dal 100% integrati: estrusione, stampa e finiture.",
+      "sottotitolo": "Buste con zip per il fashion: pratiche, riutilizzabili e performanti. Personalizzabili con gancio, maniglia fustellata, tasca o microfori anti-aria. Su misura per grafica e spessori con la garanzia di una azienda sul mercato da oltre 60 anni.",
+      "content": "Le buste con zip (note anche come buste minigrip o con cerniera a pressione richiudibile) sono caratterizzate dalla presenza di un profilo di chiusura maschio/femmina nella parte superiore che assicura un'apertura e una chiusura ermetica e reiterata senza compromettere l'integrità del packaging. Le buste sono personalizzabili con maniglia a fagiolo fustellata per la movimentazione, gancio rigido da stender per l'esposizione o tasca portadocumenti esterna. L'integrazione di microforature circolari o a stella consente inoltre la fuoriuscita controllata dell'aria, ottimizzando i volumi di stoccaggio e imballo. Sono personalizzabili per dimensioni, spessori e grafiche.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "7 cm" } ],
+      "spessore_min": 50, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
+      "settori": [ "moda", "promozionale", "utensileria" ] },
+
+    { "codice": "B-003", "slug": "buste-con-cursore", "title": "Buste con cursore", "famiglia": "buste",
+      "excerpt": "Buste su misura con cerniera a cursore scorrevole: pratiche da aprire, richiudere e riutilizzare più volte.",
+      "sottotitolo": "Buste con cursore su misura: eleganza, tenuta ermetica e riutilizzo per moda e per l’industria. Configurabili con fori tondi o a stella per lo sfiato dell’aria e l’ottimizzazione degli ingombri.",
+      "content": "Progettiamo e produciamo buste con cerniera a cursore su misura, ideali per valorizzare e proteggere i prodotti del settore moda, promozionale e dell'utensileria. Da oltre 60 anni presidiamo l'intero ciclo industriale: dall'estrusione della materia prima alla stampa ad alta definizione, fino alla saldatura e all'applicazione di chiusure, maniglie e ganci. La cerniera con cursore assicura una chiusura ermetica, pratica e riutilizzabile, integrabile con fori di sfiato per ottimizzare gli ingombri nel packaging. Una soluzione versatile e distintiva che unisce tenuta tecnica ed eleganza.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "7 cm" }, { "label": "Lato massimo", "valore": "48 cm" } ],
+      "spessore_min": 50, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
       "settori": [ "moda", "promozionale" ] },
 
-    { "slug": "copriabito-sagomato", "title": "Copriabito sagomato", "famiglia": "copriabiti",
+    { "codice": "B-004", "slug": "buste-con-cerniera-fustellata", "title": "Buste con cerniera fustellata", "famiglia": "buste",
+      "excerpt": "Buste con cerniera maxi extra-resistente e fustella personalizzata per una chiusura sicura e pratica.",
+      "sottotitolo": "Packaging industriale su misura con cerniera maxi: protezione robusta e pratico riutilizzo per utensili e aftermarket. Con gancio da esposizione o maniglia fustellata. Da 60 anni presidiamo l'intero ciclo: da estrusione e stampa ad accessori.",
+      "content": "Progettiamo e produciamo buste con cerniera maxi, ideali per la protezione e la presentazione prodotti di utensileria e aftermarket. Presidiamo internamente l'intero ciclo industriale: dall'estrusione delle materie prime alla stampa ad alta resa, fino alla saldatura e all'applicazione di chiusure, maniglie e ganci rigidi. La gamma include opzioni con cerniera abbinata a fustella a fagiolo per la presa o gancio per l'esposizione. Realizzate su misura, offrono la massima tenuta meccanica e praticità di riutilizzo, unendo funzionalità tecnica ed eleganza estetica.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "6 cm" }, { "label": "Lato massimo", "valore": "98 cm" } ],
+      "spessore_min": 50, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile" ],
+      "settori": [ "utensileria" ] },
+
+    { "codice": "B-005", "slug": "buste-con-patella", "title": "Buste con patella", "famiglia": "buste",
+      "excerpt": "Buste con patella semplice o sagomata",
+      "sottotitolo": "Buste con patella semplice o sagomata su misura per fashion ed e-commerce, anche colorate: sciolte o con biadesivo calibrato. Da 60 anni presidiamo l'intero ciclo industriale: dall'estrusione e stampa alla saldatura e applicazione accessori.",
+      "content": "Progettiamo e produciamo buste con patella semplice o sagomata, anche in materiale colorato utilizzabile per l'e-commerce. La linea comprende versioni a patella sciolta (senza adesivo) per un rapido confezionamento manuale e soluzioni con patella adesiva, configurabili con diverse tipologie di biadesivo in base alla tenuta desiderata. Coniugano perfetta tenuta tecnica ed eleganza.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "6 cm" }, { "label": "Lato massimo", "valore": "98 cm" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
       "settori": [ "moda" ] },
-    { "slug": "copriabito-taglio-dritto", "title": "Copriabito taglio dritto", "famiglia": "copriabiti",
-      "settori": [ "moda" ] }
+
+    { "codice": "B-006", "slug": "buste-per-camicie", "title": "Buste per camicie", "famiglia": "buste",
+      "excerpt": "Buste su misura per camicie con patella rivoltata e soffietto espandibile: ordine, protezione e presentazione impeccabile.",
+      "sottotitolo": "Buste per camicie con patella rivoltata e soffietti per preservare la piega del capo e velocizzare il confezionamento. Tenuta volumetrica e perfetta valorizzazione del capo.",
+      "content": "Progettiamo e produciamo buste per camiceria con patella rivoltata e soffietto, studiate per la presentazione e la protezione di camicie. La conformazione con patella rivoltata e soffietto garantisce una perfetta tenuta volumetrica, valorizzando la piega del capo e facilitando l'inserimento. Realizzate su misura, coniugano funzionalità logistica, rigidità strutturale ed eleganza estetica.",
+      "dimensioni": [],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
+      "settori": [ "moda" ] },
+
+    { "codice": "B-007", "slug": "buste-con-saldatura-longitudinale", "title": "Buste con saldatura longitudinale", "famiglia": "buste",
+      "excerpt": "Buste con saldatura longitudinale e foro euro: massima resistenza, disponibili anche con rinforzo.",
+      "sottotitolo": "Buste con saldatura longitudinale ultra resistente, carico dal fondo anti-aperture e testata rinforzata con foro Euro o tondo per stender. Ideali per l'esposizione a stender anche di articoli pesanti, queste buste uniscono testata rinforzata (foro Euro o tondo) e saldatura longitudinale anti-strappo. L'inserimento dal fondo semplifica il confezionamento evitando aperture accidentali.",
+      "content": "Progettiamo e produciamo buste con saldatura longitudinale e testata rinforzata predisposta per l'esposizione a stender tramite foro Euro o foro tondo, garantendo la massima tenuta anche con articoli pesanti. La saldatura longitudinale conferisce robustezza all'involucro e non funge da apertura. L'apertura è posizionata sul fondo aperto, facilitando il confezionamento manuale o semiautomatico e proteggendo il capo da aperture accidentali.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "9 cm" }, { "label": "Lato massimo", "valore": "98 cm (con rinforzo 50 cm)" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
+      "settori": [ "promozionale", "utensileria" ] },
+
+    { "codice": "B-008", "slug": "buste-con-gancio-o-maniglia-singola", "title": "Buste con gancio o maniglia singola", "famiglia": "buste",
+      "excerpt": "Buste personalizzabili con gancio o maniglia singola integrata per appendere e trasportare ogni articolo.",
+      "sottotitolo": "Soluzioni per l'appeso con gancio o maniglia singola saldata in testata e apertura inferiore configurabile con patella o cerniera mini.",
+      "content": "Progettiamo e produciamo buste per capi appesi con gancio o maniglia singola sviluppate per la presentazione e l'esposizione di soluzioni appese. Gancio o maniglia sono fissati alla testata superiore saldata della busta, con accesso e caricamento del capo collocati esclusivamente sul fondo inferiore tramite apertura con patella adesiva o con cerniera mini riutilizzabile.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "9 cm" }, { "label": "Lato massimo", "valore": "98 cm (con rinforzo 50 cm)" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
+      "settori": [ "promozionale", "utensileria" ] },
+
+    { "codice": "B-009", "slug": "buste-con-maniglia-o-gancio-doppio", "title": "Buste con maniglia o gancio doppio", "famiglia": "buste",
+      "excerpt": "Buste con maniglia o gancio doppio per garantire massima stabilità nel trasporto e nell’esposizione a scaffale.",
+      "sottotitolo": "Soluzioni per l'appeso con gancio doppio e gancio maniglia con apertura maschio/femmina sulla sommità per estrazioni rapide da stender. Le buste sono configurabili con patella o cerniera mini.",
+      "content": "Progettiamo e produciamo buste con gancio doppio e gancio maniglia, un sistema di chiusura e sospensione ad accoppiamento maschio/femmina posizionato sulla sommità. Questa conformazione permette alla busta di aprirsi e richiudersi direttamente dalla parte superiore del gancio, consentendo l'estrazione immediata dell'articolo dallo stender senza dover movimentare o aprire la base della confezione. Una soluzione che unisce tenuta ed praticità di esposizione.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "6 cm" }, { "label": "Lato massimo", "valore": "98 cm (con rinforzo 50 cm)" } ],
+      "spessore_min": 50, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
+      "settori": [ "utensileria" ] },
+
+    { "codice": "B-010", "slug": "buste-a-sacco", "title": "Buste a sacco (con soffietto laterale)", "famiglia": "buste",
+      "excerpt": "Buste a sacco con soffietti laterali espandibili: massima praticità e capienza per confezionare ogni formato.",
+      "sottotitolo": "Buste a sacco con soffietto laterale sviluppate per garantire eccellente resa volumetrica e protezione nel confezionamento a piattina.",
+      "content": "Progettiamo e produciamo buste a sacco con soffietto laterale, sviluppate per garantire eccellente resa volumetrica e protezione nel confezionamento. I soffietti laterali consentono alla struttura di espandersi in fase di riempimento, accogliendo capi voluminosi e ottimizzando gli spazi logistici, la saldatura a piattina garantisce resistenza meccanica e ottimizzazione della volumetria.",
+      "dimensioni": [ { "label": "Larghezza massima", "valore": "70 cm" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato" ],
+      "settori": [ "utensileria" ] },
+
+    { "codice": "B-011", "slug": "copripioggia", "title": "Copripioggia", "famiglia": "buste",
+      "excerpt": "Buste copripioggia per shopping bag in carta: proteggono da acqua e umidità mantenendo visibile il logo.",
+      "sottotitolo": "Progettate per i brand moda, queste custodie copripioggia su misura proteggono le shopping bag in carta durante il trasporto. Il film trasparente e idrorepellente salvaguarda gli acquisti valorizzando l’immagine del brand.",
+      "content": "Progettiamo e produciamo buste copripioggia su misura per shopping bag in carta, studiate per proteggere le confezioni dei brand moda. Realizzate in film plastico ad alta trasparenza e idrorepellenza, queste custodie garantiscono massima protezione durante il trasporto senza alterare l'estetica della bag. Una soluzione funzionale e raffinata che preserva l'immagine del marchio.",
+      "dimensioni": [ { "label": "Larghezza massima", "valore": "70 cm" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato" ],
+      "settori": [ "utensileria" ] },
+
+    { "codice": "C-001", "slug": "copriabiti-sagomati", "title": "Copriabiti sagomati", "famiglia": "copriabiti",
+      "excerpt": "Copriabiti sagomati in scatola per capispalla e altra moda, proteggono giacche e capi appesi da polvere e umidità",
+      "sottotitolo": "Copriabiti sagomati su misura e confezionati in scatola, studiati per seguire la linea di giacche e capispalla di alta gamma. La spalla ergonomica preserva la piega in showroom e trasporto, riparando da polvere e umidità con eleganza per il brand.",
+      "content": "Sviluppiamo copriabiti sagomati su misura, confezionati in scatola e studiati per assecondare perfettamente la linea di capispalla, giacche e abiti di alta gamma. La sagomatura ergonomica delle spalle preserva la piega del capo durante il trasporto e la giacenza in showroom, offrendo un'eccellente combinazione tra rigorosi standard tecnici ed eleganza visiva per il vostro brand.",
+      "dimensioni": [ { "label": "Larghezza massima", "valore": "70 cm" }, { "label": "Altezza massima", "valore": "210 cm" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
+      "settori": [ "moda" ] },
+
+    { "codice": "C-002", "slug": "copriabiti-taglio-dritto", "title": "Copriabiti taglio dritto", "famiglia": "copriabiti",
+      "excerpt": "Copriabiti in scatola a taglio dritto dotati di foro ometto per stoccaggio e trasporto ordinato.",
+      "sottotitolo": "Copriabiti su misura in scatola per pantaloni e capi lineari: la geometria a taglio dritto ottimizza lo stoccaggio, unendo resistenza meccanica, trasparenza e protezione totale.",
+      "content": "Progettiamo e produciamo copriabiti a taglio dritto su misura, confezionati in scatola e ideali per la protezione di pantaloni e capi lineari nel settore moda. La geometria a taglio retto assicura efficienza nello stoccaggio e massima praticità nell'utilizzo in campionario o in spedizione, garantendo elevata resistenza meccanica, trasparenza e perfetta tutela dei tessuti.",
+      "dimensioni": [ { "label": "Larghezza massima", "valore": "70 cm" }, { "label": "Altezza massima", "valore": "210 cm" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "resine-biologiche" ],
+      "settori": [ "moda" ] },
+
+    { "codice": "BO-001", "slug": "bobine-tubolari-soffiettate", "title": "Bobine tubolari soffiettate", "famiglia": "bobine",
+      "excerpt": "Film tubolari in PE e materiali sostenibili, semplici o soffiettati, microforate e personalizzabili con stampa fino a 4 colori.",
+      "sottotitolo": "I nostri film tubolari in polietilene e materiali a basso impatto ambientale rappresentano la base tecnica ideale sia per il confezionamento manuale sia per l'alimentazione ad alta velocità di impianti automatici e semiautomatici.",
+      "content": "Sviluppiamo bobine in PE tubolari soffiettate anche microforate concepite per alimentare processi di confezionamento automatico o manuale. Da oltre 60 anni presidiamo l'intero ciclo produttivo: dall'estrusione del granulo (vergine, riciclato PIR/PWR o biobased) alla stampa flessografica fino a 4 colori, con opzioni di colorazione e additivazione speciale del film. Le nostre bobine garantiscono eccellente planarità, saldabilità e massima resistenza meccanica per la protezione continua dei vostri prodotti.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "10 cm" }, { "label": "Lato massimo", "valore": "130 cm" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "vergine" ],
+      "settori": [ "imballaggio" ] },
+
+    { "codice": "BO-002", "slug": "bobine-in-foglia-e-monopiegate", "title": "Bobine in foglia e monopiegate", "famiglia": "bobine",
+      "excerpt": "Film in stesa e monopiegati ad alta planarità per l'avvolgimento e il confezionamento su misura nel settore degli imballaggi.",
+      "sottotitolo": "Bobine in foglia e monopiegate per linee di imballaggio rapide e stoccaggio ottimizzato. Controlliamo l'intera filiera: estrusione di film su misura (trasparenti, colorati, additivati) e stampa flexo fino a 4 colori per dare valore al tuo brand.",
+      "content": "Progettate per le esigenze di avvolgimento e protezione superficiale, le bobine in foglia e monopiegate offrono un'elevata planarità e regolarità di srotolamento sulle linee di confezionamento. Curiamo l'intero processo produttivo nei nostri stabilimenti: estrusione di film trasparenti, colorati o additivati, e stampa flessografica fino a 4 colori per la valorizzazione del brand. La struttura monopiegata permette di ottimizzare gli ingombri di stoccaggio offrendo un'ampia superficie di copertina, ideale per l'imballaggio di diverse tipologie di prodotti.",
+      "dimensioni": [ { "label": "Lato minimo", "valore": "10 cm" }, { "label": "Lato massimo", "valore": "130 cm" } ],
+      "spessore_min": 30, "spessore_max": 120,
+      "materiali": [ "biobased", "riciclato", "biocompostabile", "vergine" ],
+      "settori": [ "imballaggio" ] },
+
+    { "codice": "A-001", "slug": "maniglie-in-plastica", "title": "Maniglie in plastica", "famiglia": "accessori",
+      "excerpt": "Sistemi di presa e chiusura in plastica per packaging flessibile",
+      "sottotitolo": "Maniglie rigide ad asta su misura per abbigliamento e industria: sostengono la busta e uniscono gancio per stender, impugnatura ergonomica e pioli di ancoraggio ad alta stabilità. Personalizzabili e abbinabili a tutti i film e spessori a catalogo.",
+      "content": "Sviluppiamo un’ampia gamma di maniglie rigide ad asta, ideali per la custodia, il trasporto e l'esposizione di confezioni e custodie per l'abbigliamento e l’industria. Le nostre soluzioni integrano aste trasversali per sostenere la larghezza della busta, declinate con ganci superiori per l'appeso a stender, impugnature sagomate ed ergonomiche per il trasporto manuale e pioli di ancoraggio per garantire massima tenuta e stabilità. Tutte le maniglie sono personalizzabili e abbinabili ai diversi materiali e spessori a catalogo.",
+      "dimensioni": [
+        { "label": "Modelli", "valore": "Alby, Single, Nanni, Pinne" },
+        { "label": "Materiale", "valore": "HDPE" },
+        { "label": "Film compatibili", "valore": "da 30 a 120 µm" }
+      ],
+      "settori": [ "moda", "promozionale", "utensileria" ] },
+
+    { "codice": "A-002", "slug": "ganci-in-plastica", "title": "Ganci in plastica", "famiglia": "accessori",
+      "excerpt": "Sistemi di presa e chiusura in plastica per packaging flessibile per imballaggio",
+      "content": "Sviluppiamo un'ampia gamma di ganci rigidi ad asta, ideali per l'esposizione a punto vendita, showroom e stender di confezioni e custodie flessibili per l'abbigliamento. Da oltre 60 anni gestiamo l'intero ciclo industriale: dall'estrusione. La nostra offerta comprende aste lineari con ganci a collo aperto flessibile, profilature ad arco rinforzato per aste diametrali ampie, uncini sagomati ad incastro, colli ribassati tipo Euro e modelli con foro passante integrato per la massima versatilità espositiva.",
+      "dimensioni": [
+        { "label": "Modelli", "valore": "Gil, Ada, Gian, Euro, Mary/Chicco" },
+        { "label": "Materiale", "valore": "HDPE" },
+        { "label": "Film compatibili", "valore": "da 30 a 120 µm" }
+      ],
+      "settori": [ "moda", "promozionale", "utensileria" ] }
   ],
 
   "home": "home",
 
   "pagine": [
+    { "slug": "privacy-policy", "title": "Privacy policy", "template": "page-editorial", "status": "draft", "content": "Testo da fornire dal cliente (informativa privacy)." },
+    { "slug": "cookie-policy", "title": "Cookie policy", "template": "page-editorial", "status": "draft", "content": "Testo da fornire dal cliente (informativa cookie)." },
     { "slug": "home",                          "title": "Home", "pattern": "ficus-cergi/home" },
-    { "slug": "chi-siamo",                     "title": "Chi siamo",                       "template": "page-editorial" },
-    { "slug": "sostenibilita-e-certificazioni","title": "Sostenibilità e certificazioni",  "template": "page-editorial", "parent": "chi-siamo" },
-    { "slug": "produzione",                    "title": "Produzione",                      "template": "page-editorial" },
-    { "slug": "contatti",                      "title": "Contatti",                        "template": "page-editorial" }
+    { "slug": "chi-siamo", "excerpt": "Da oltre 60 anni progettiamo e produciamo packaging flessibile su misura, con l'intero ciclo produttivo presidiato internamente.", "content": "## Packaging flessibile su misura, da oltre 60 anni\n\nCergi progetta e produce buste, copriabiti, bobine e accessori in plastica per il settore moda e per l'industria. Da oltre 60 anni presidiamo l'intero ciclo produttivo: dall'estrusione della materia prima alla stampa ad alta definizione, fino alla saldatura e all'applicazione di chiusure, maniglie e ganci.\n\n## Un unico interlocutore per tutta la filiera\n\nGestire internamente ogni fase ci permette di personalizzare dimensioni, spessore e grafica di ogni prodotto e di rispondere alle esigenze tecniche di chi confeziona, espone e spedisce.\n\n## I settori che serviamo\n\nLavoriamo per la moda, l'utensileria e l'aftermarket, il promozionale e l'imballaggio, con soluzioni progettate per le esigenze di ciascun settore.\n\n## Materiali e sostenibilità\n\nEstrudiamo film in materiale vergine, riciclato (PIR e PWR), biobased, biocompostabile e con resine biologiche. Scopri di più nella pagina dedicata a sostenibilità e certificazioni.",                     "title": "Chi siamo",                       "template": "page-editorial" },
+    { "slug": "sostenibilita-e-certificazioni", "excerpt": "Materiali riciclati, biobased e biocompostabili, film monomateriale e certificazioni CSI e OK Compost.", "content": "## Materiali a minore impatto\n\nProponiamo film in materiale riciclato (PIR e PWR), biobased, biocompostabile e con resine biologiche. Il riciclato valorizza gli scarti industriali (PIR) e il post-consumo (PWR) ed è prodotto in conformità allo standard UNI EN 15343 per la tracciabilità del riciclo della plastica.\n\n## Monomateriale e meno sovraimballaggio\n\nUna busta o una bobina su misura, stampata e realizzata in formulazioni monomateriale, evita il sovraimballaggio e favorisce riutilizzo e riciclabilità a fine vita. Con le bobine si taglia solo la quantità di film necessaria.\n\n## Certificazioni\n\nPer buste, copriabiti e bobine sono previste le certificazioni:\n\n- CSI\n- OK Compost","title": "Sostenibilità e certificazioni",  "template": "page-editorial", "parent": "chi-siamo" },
+    { "slug": "produzione", "excerpt": "Estrusione, stampa flessografica, saldatura e accessori: l'intero ciclo produttivo è gestito internamente.", "content": "## Dall'estrusione al prodotto finito\n\nGestiamo internamente ogni fase, così ogni prodotto nasce su misura per dimensioni, spessore e grafica.\n\n## Estrusione\n\nEstrudiamo film in polietilene da granulo vergine, riciclato (PIR e PWR), biobased, biocompostabile o con resine biologiche. Il film può essere trasparente, colorato o additivato (anti-UV, opacizzante).\n\n## Stampa flessografica\n\nStampiamo fino a 4 colori Pantone, con grafiche personalizzate per ogni cliente.\n\n## Saldatura\n\nSaldatura a cuneo (a filo), a piattina o longitudinale, con soffietti di fondo o laterali a seconda del tipo di busta.\n\n## Chiusure, maniglie e ganci\n\nApplichiamo cerniere a pressione, a cursore o maxi, maniglie a fagiolo fustellate, ganci, fori euro e microforature. Per l'appeso produciamo anche maniglie e ganci rigidi ad asta in HDPE.\n\n## Quantità e capacità\n\n- Buste: da 5.000 pezzi, fino a 30.000 pezzi al giorno\n- Copriabiti: da 3.000 pezzi, fino a 15.000 pezzi al giorno\n- Bobine: da 50 kg\n\nDimensioni, spessori e finiture sono sempre personalizzabili: guarda le schede prodotto o chiedi un preventivo.",                    "title": "Produzione",                      "template": "page-editorial" },
+    { "slug": "contatti", "excerpt": "Richiedi un preventivo. Cergi, Via Volta 42, 21010 Cardano al Campo (VA).", "content": "## Parliamo del tuo progetto\n\nDimensioni, spessori, materiali e grafica: raccontaci cosa ti serve e ti rispondiamo con un preventivo su misura.\n\n## Dove siamo\n\nVia Volta 42, 21010 Cardano al Campo (VA)\n\n## Contatti diretti\n\n- Telefono: +39 0331 261776\n- Email: cergi@cergi.it",                      "title": "Contatti",                        "template": "page-editorial" }
   ],
 
   "menu": {

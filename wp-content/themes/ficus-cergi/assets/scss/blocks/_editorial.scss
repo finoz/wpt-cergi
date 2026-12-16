@@ -37,8 +37,13 @@ p.is-style-big-number {
 	}
 
 	.wp-block-columns {
-		align-items: flex-start;
 		gap: 2.4rem;
+
+		// Solo affiancate: in colonna (mobile) align-items: flex-start toglie lo stretch
+		// e il contenuto delle colonne non occupa piu il 100% della larghezza.
+		@media (min-width: 768px) {
+			align-items: flex-start;
+		}
 	}
 
 	.wp-block-column p {

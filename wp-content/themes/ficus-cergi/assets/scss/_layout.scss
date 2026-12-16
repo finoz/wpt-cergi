@@ -2,16 +2,6 @@
 
 @use 'typography' as t;
 
-// -- Misure del grid (da Figma e theme.json) ----------------------------------
-// In px perche le media query non seguono il root al 62.5%.
-// Devono combaciare con theme.json (layout.contentSize e wideSize, custom.reading-size)
-// e con --site-padding desktop (4.8rem = 48px).
-// reading-size (800px) non viene dal Figma: scelto a mano.
-$reading: 800px;
-$content: 1440px;
-$wide:    1440px;
-$pad:     48px;
-
 // -- Variabili globali ---------------------------------------------------------
 // Z-index: scala intera, crescente per unita. Aggiungere qui ogni nuovo livello.
 
@@ -23,8 +13,10 @@ $pad:     48px;
 	--z-modal:      5;  // modali, popup, toast
 	--z-tooltip:    6;  // tooltip
 
+	// Linee di separazione del Figma
+	--line: 1px solid var(--wp--preset--color--ink);
+
 	// Padding laterale layout (Figma: 20 mobile, 48 desktop): usato da header e grid contenuto
-	--line: 1px solid var(--wp--preset--color--ink); // linee di separazione del Figma
 	--site-padding: 2.0rem;
 	@media (min-width: 768px) {
 		--site-padding: 4.8rem;
@@ -103,95 +95,29 @@ $pad:     48px;
 .post-single__header {
 	display: grid;
 
-	// Grid a step. L'algoritmo nativo di CSS Grid (Maximize Tracks) distribuisce lo
-	// spazio libero in parti UGUALI tra tutte le track minmax(0,X) della riga, quindi
-	// satura prima quelle con max piu piccolo (i gutter) molto prima che "reading"
-	// si avvicini al proprio: l'opposto della gerarchia che vogliamo
-	// (reading pieno, poi gutter content-reading, poi gutter wide-content).
-	// Per ottenere quest'ordine servono soglie esplicite invece di un'unica riga fluida.
-	// Soglie = grid-*-size + 2 x site-padding desktop, calcolate dalle variabili Sass
-	// in cima al file ($reading, $content, $wide, $pad). Con content = wide gli step 2 e 3
-	// coincidono: il gutter wide-content vale 0.
+	// Griglia a colonne con nomi di linea, senza media query e senza variabili Sass:
+	// tutte le misure sono variabili CSS (--grid-* da theme.json, --site-padding).
+	// L'ordine di riempimento (reading, poi gutter content-reading, poi gutter wide-content,
+	// poi padding esterno) viene dalla colonna reading, che ha una misura definita
+	// min(reading, 100% - 2 x padding) e si prende lo spazio per prima. I gutter minmax(0, X)
+	// si riempiono dopo e le due colonne esterne 1fr crescono solo a gutter pieni.
+	// Con content = wide (come in Cergi) il gutter wide-content vale 0.
 	grid-template-columns:
 		[full-start]
 		minmax(var(--site-padding), 1fr)
 		[wide-start]
-		0px
+		minmax(0px, calc((var(--grid-wide) - var(--grid-content)) / 2))
 		[content-start]
-		0px
+		minmax(0px, calc((var(--grid-content) - var(--grid-reading)) / 2))
 		[reading-start]
-		minmax(0px, var(--grid-reading))
+		min(var(--grid-reading), 100% - 2 * var(--site-padding))
 		[reading-end]
-		0px
+		minmax(0px, calc((var(--grid-content) - var(--grid-reading)) / 2))
 		[content-end]
-		0px
+		minmax(0px, calc((var(--grid-wide) - var(--grid-content)) / 2))
 		[wide-end]
 		minmax(var(--site-padding), 1fr)
 		[full-end];
-
-	// Step 1: reading ha raggiunto il suo max (800px), il gutter content-reading
-	// inizia a crescere.
-	@media (min-width: #{$reading + 2 * $pad}) {
-		grid-template-columns:
-			[full-start]
-			minmax(var(--site-padding), 1fr)
-			[wide-start]
-			0px
-			[content-start]
-			minmax(0px, calc((var(--grid-content) - var(--grid-reading)) / 2))
-			[reading-start]
-			var(--grid-reading)
-			[reading-end]
-			minmax(0px, calc((var(--grid-content) - var(--grid-reading)) / 2))
-			[content-end]
-			0px
-			[wide-end]
-			minmax(var(--site-padding), 1fr)
-			[full-end];
-	}
-
-	// Step 2: content ha raggiunto il suo max (1280px), il gutter wide-content
-	// inizia a crescere.
-	@media (min-width: #{$content + 2 * $pad}) {
-		grid-template-columns:
-			[full-start]
-			minmax(var(--site-padding), 1fr)
-			[wide-start]
-			minmax(0px, calc((var(--grid-wide) - var(--grid-content)) / 2))
-			[content-start]
-			calc((var(--grid-content) - var(--grid-reading)) / 2)
-			[reading-start]
-			var(--grid-reading)
-			[reading-end]
-			calc((var(--grid-content) - var(--grid-reading)) / 2)
-			[content-end]
-			minmax(0px, calc((var(--grid-wide) - var(--grid-content)) / 2))
-			[wide-end]
-			minmax(var(--site-padding), 1fr)
-			[full-end];
-	}
-
-	// Step 3: wide ha raggiunto il suo max (1440px). Da qui lo spazio in eccesso
-	// viene assorbito solo dal padding esterno (le track 1fr si espandono solo
-	// dopo che tutte le track non flessibili hanno raggiunto il proprio tetto).
-	@media (min-width: #{$wide + 2 * $pad}) {
-		grid-template-columns:
-			[full-start]
-			minmax(var(--site-padding), 1fr)
-			[wide-start]
-			calc((var(--grid-wide) - var(--grid-content)) / 2)
-			[content-start]
-			calc((var(--grid-content) - var(--grid-reading)) / 2)
-			[reading-start]
-			var(--grid-reading)
-			[reading-end]
-			calc((var(--grid-content) - var(--grid-reading)) / 2)
-			[content-end]
-			calc((var(--grid-wide) - var(--grid-content)) / 2)
-			[wide-end]
-			minmax(var(--site-padding), 1fr)
-			[full-end];
-	}
 
 	// Default: larghezza content
 	> * {

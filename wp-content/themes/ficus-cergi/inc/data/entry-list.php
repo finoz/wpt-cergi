@@ -137,7 +137,7 @@ function cergi_entry_list_render( array $attributes ): string {
 						<?php if ( $item['excerpt'] ) : ?>
 							<span class="entry-list__excerpt"><?php echo esc_html( $item['excerpt'] ); ?></span>
 						<?php endif; ?>
-						<span class="entry-list__arrow" aria-hidden="true"></span>
+						<span class="entry-list__arrow" aria-hidden="true"><?php echo ficus_icon( 'ui/freccia-destra' ); ?></span>
 					</a>
 				</li>
 			<?php endforeach; ?>

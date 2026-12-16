@@ -4,9 +4,9 @@
  *
  * Mappa dei contenuti della scheda:
  *   titolo              -> nome del prodotto
- *   excerpt (nativo)    -> micro-descrizione della card nel listato (60-90 caratteri)
+ *   excerpt (nativo)    -> descrizione breve SEO (100-140 caratteri), usata anche nella card
  *   immagine in evidenza-> immagine principale (la prima della galleria nella scheda)
- *   sottotitolo         -> sotto il titolo, nel blocco colorato (160-220 caratteri)
+ *   sottotitolo         -> sotto il titolo, nel blocco colorato (fino a 250 caratteri)
  *   contenuto (nativo)  -> descrizione lunga
  *   galleria            -> fields/galleria.php (immagini aggiuntive)
  *   famiglia            -> tassonomia (taxonomies/famiglia.php)
@@ -27,14 +27,18 @@ return [
 			'type'  => 'text',
 			'name'  => 'codice',
 			'label' => 'Codice',
+			'instructions' => 'Lettere della famiglia, trattino e tre cifre: B-002. Resta stabile e non si riusa.',
+			'placeholder'  => 'B-001',
+			'maxlength'    => 6,
+			'required'     => 1,
 		],
 		[
 			'type'         => 'textarea',
 			'name'         => 'sottotitolo',
 			'label'        => 'Sottotitolo',
-			'instructions' => '160-220 caratteri: a chi serve il prodotto e quale vantaggio concreto porta. Non ripetere la descrizione SEO ne il testo lungo.',
+			'instructions' => 'Sintesi con funzione commerciale sotto il titolo, fino a 250 caratteri. Non ripetere la descrizione SEO ne il testo lungo.',
 			'rows'         => 3,
-			'maxlength'    => 220,
+			'maxlength'    => 250,
 			'new_lines'    => '',
 		],
 		[
