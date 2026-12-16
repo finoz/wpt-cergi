@@ -1,0 +1,175 @@
+// Moduli del plugin FNZ Forms (richiesta informazioni): dal Figma "Modale richiesta / Desktop 1440".
+// Il CSS del plugin e disattivato (inc/contact.php): qui c'e tutto.
+//
+// Markup del plugin: .fnz-form > .form-group > input + label (etichetta DOPO il campo).
+// L'etichetta si vede sopra con order: -1; un eventuale errore (.fnz-error) segue il campo.
+
+@use 'typography' as t;
+
+// Errori: colore "error" della palette (theme.json). Il Figma non ha ancora uno stato di errore.
+
+.fnz-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2.4rem;
+
+	// Tutto a larghezza piena; Nome e Azienda affiancati da tablet (selezione per nome campo)
+	> * {
+		grid-column: 1 / -1;
+	}
+
+	@media (min-width: 768px) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		> .form-group:has(> [name$='_nome'], > [name$='_azienda']) {
+			grid-column: auto;
+		}
+	}
+}
+
+.form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	min-width: 0;
+
+	label {
+		@include t.label;
+		order: -1;
+		color: var(--wp--preset--color--grey-600);
+	}
+
+	&:focus-within label {
+		color: var(--wp--preset--color--teal-blue);
+	}
+
+	input:not([type='checkbox'], [type='radio']),
+	textarea,
+	select {
+		@include t.body;
+		width: 100%;
+		min-height: 4.8rem;
+		padding: 0;
+		border: 0;
+		border-bottom: 1px solid var(--wp--preset--color--ink);
+		border-radius: 0;
+		background: transparent;
+		color: var(--wp--preset--color--ink);
+		appearance: none;
+
+		&::placeholder {
+			color: var(--wp--preset--color--grey-600);
+			opacity: 1;
+		}
+
+		// Il bordo cresce a 2px con un'ombra: niente scatti di layout
+		&:focus {
+			outline: 0;
+			border-bottom-color: var(--wp--preset--color--teal-blue);
+			box-shadow: 0 1px 0 0 var(--wp--preset--color--teal-blue);
+		}
+
+		&[readonly] {
+			padding-inline: 1.2rem;
+			background: var(--wp--preset--color--grey-100);
+			cursor: default;
+		}
+
+		&[aria-invalid='true'] {
+			border-bottom-color: var(--wp--preset--color--error);
+			box-shadow: 0 1px 0 0 var(--wp--preset--color--error);
+		}
+	}
+
+	// Messaggio: riquadro completo
+	textarea {
+		min-height: 12rem;
+		padding: 1.2rem;
+		border: 1px solid var(--wp--preset--color--ink);
+		resize: vertical;
+
+		&:focus {
+			border-color: var(--wp--preset--color--teal-blue);
+			box-shadow: 0 0 0 1px var(--wp--preset--color--teal-blue);
+		}
+
+		&[aria-invalid='true'] {
+			border-color: var(--wp--preset--color--error);
+			box-shadow: 0 0 0 1px var(--wp--preset--color--error);
+		}
+	}
+
+	&:has([aria-invalid='true']) label {
+		color: var(--wp--preset--color--error);
+	}
+
+	// Checkbox (non usato dal modulo di richiesta): etichetta normale, non maiuscola
+	&--boolean label {
+		@include t.small;
+		display: flex;
+		gap: 1.2rem;
+		order: 0;
+		text-transform: none;
+		letter-spacing: 0;
+		color: var(--wp--preset--color--ink);
+	}
+}
+
+.fnz-error {
+	@include t.small;
+	order: 1;
+	margin: 0;
+	color: var(--wp--preset--color--error);
+}
+
+// Riga informativa (privacy)
+.form-note {
+	@include t.small;
+	margin: 0;
+	color: var(--wp--preset--color--grey-600);
+
+	a {
+		color: var(--wp--preset--color--teal-blue);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+// Invio: pulsante a tutta larghezza con freccia a destra
+.form-cta {
+	@include t.button;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 2.2rem 2.4rem;
+	border: 1px solid var(--wp--preset--color--teal-blue);
+	background: var(--wp--preset--color--teal-blue);
+	color: var(--wp--preset--color--paper);
+	cursor: pointer;
+	transition: background-color var(--wp--custom--transition, 150ms ease), color var(--wp--custom--transition, 150ms ease);
+
+	&::after {
+		content: '→';
+	}
+
+	&:hover {
+		background: transparent;
+		color: var(--wp--preset--color--teal-blue);
+	}
+
+	&:disabled {
+		opacity: 0.6;
+		cursor: progress;
+	}
+}
+
+// Esito dell'invio sotto il form (errore del server o di rete)
+.fnz-message {
+	@include t.small;
+	margin: 0;
+
+	&[data-fnz-success='0'] {
+		color: var(--wp--preset--color--error);
+	}
+}

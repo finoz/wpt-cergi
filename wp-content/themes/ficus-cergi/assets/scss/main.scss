@@ -8,6 +8,7 @@
 @use 'layout';
 @use 'header';
 @use 'footer';
+@use 'forms';
 
 // Block styles (contratto con inc/block-styles.php)
 @use 'blocks/button';
@@ -22,3 +23,4 @@
 @use 'blocks/product';
 @use 'blocks/entry-list';
 @use 'blocks/editorial';
+@use 'blocks/contact-modal';

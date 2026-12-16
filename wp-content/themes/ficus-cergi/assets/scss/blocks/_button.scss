@@ -24,7 +24,9 @@
 	}
 }
 
-.wp-block-button.is-style-outline {
+// .wp-block-cergi-contact-cta: nell'editor lo stile scelto sta sul contenitore del blocco, che non ha .wp-block-button
+.wp-block-button.is-style-outline,
+.wp-block-cergi-contact-cta.is-style-outline {
 	.wp-block-button__link {
 		background: transparent;
 		color: var(--wp--preset--color--ink);
@@ -36,7 +38,8 @@
 	}
 }
 
-.wp-block-button.is-style-text-link {
+.wp-block-button.is-style-text-link,
+.wp-block-cergi-contact-cta.is-style-text-link {
 	.wp-block-button__link {
 		padding: 0;
 		border: 0;

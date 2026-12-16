@@ -24,7 +24,8 @@
         { "slug": "grey-100",    "color": "#efefef", "name": "Grey 100" },
         { "slug": "paper",       "color": "#ffffff", "name": "Paper" },
         { "slug": "teal-blue",   "color": "#416e83", "name": "Teal blue" },
-        { "slug": "middle-blue", "color": "#6ed0e0", "name": "Middle blue" }
+        { "slug": "middle-blue", "color": "#6ed0e0", "name": "Middle blue" },
+        { "slug": "error",       "color": "#b3261e", "name": "Error" }
       ]
     },
 

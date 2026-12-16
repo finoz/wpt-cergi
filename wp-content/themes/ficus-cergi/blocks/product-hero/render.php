@@ -30,9 +30,14 @@ $title    = get_the_title( $post_id );
 		<?php if ( $subtitle ) : ?>
 			<p class="product-hero__subtitle"><?php echo esc_html( $subtitle ); ?></p>
 		<?php endif; ?>
-		<a class="wp-element-button product-hero__cta" href="<?php echo esc_url( cergi_contact_url( 'Richiesta info - ' . $title ) ); ?>">
-			<?php esc_html_e( 'Richiedi preventivo', 'ficus-cergi' ); ?>
-		</a>
+		<?php
+		// Apre la modale di contatto (inc/contact.php); l'oggetto "Richiesta info - titolo" e automatico.
+		echo cergi_contact_cta_html( [
+			'label'   => __( 'Richiedi preventivo', 'ficus-cergi' ),
+			'post_id' => $post_id,
+			'class'   => 'wp-element-button product-hero__cta',
+		] );
+		?>
 	</div>
 
 </div>

@@ -10,6 +10,8 @@ Un solo tema (block theme, nessun parent/child). Nasce da Ficus (base PHP e temp
 - Docker Desktop
 - nvm + Node 22
 - ACF Pro (zip da account ACF): serve per i campi di prodotti, settori e materiali
+- Plugin FNZ Forms (repo `finoz/wpp-fnz-forms`): serve per la modale e il modulo di richiesta informazioni.
+  Senza, il sito funziona e i pulsanti portano alla pagina Contatti; in admin compare un avviso
 
 ## Avvio locale
 
@@ -23,6 +25,11 @@ docker compose up -d
 
 # 3. Primo setup: http://localhost:8086/wp-admin
 #    - decomprimi ACF Pro in wp-content/plugins/advanced-custom-fields-pro e attivalo
+#    - FNZ Forms in wp-content/plugins/fnz-forms (per svilupparlo: volume in docker-compose verso la cartella del repo,
+#      ../wpp-fnz-forms:/var/www/html/wp-content/plugins/fnz-forms) e attivalo
+#    - Impostazioni > FNZ Forms > Recipients: indirizzo che riceve le richieste
+#    - Impostazioni > Privacy: scegli la pagina Privacy Policy (il link nel modulo punta a quella)
+#    - nella pagina Contatti inserisci lo shortcode [fnz_form id="richiesta"]
 #    - attiva il tema "FiCus Cergi"
 #    - Impostazioni > Permalink > Salva (rigenera gli URL di prodotti, settori, materiali)
 

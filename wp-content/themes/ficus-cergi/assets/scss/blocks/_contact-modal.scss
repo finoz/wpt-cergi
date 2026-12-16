@@ -1,0 +1,128 @@
+// Modale di richiesta informazioni: dal Figma "Modale richiesta / Desktop 1440" (nodo 15:34).
+// Markup in inc/contact.php, comportamento in assets/ts/components/contact-modal.ts.
+// I campi del form sono in _forms.scss.
+
+@use '../typography' as t;
+
+// Pagina sotto ferma mentre la modale e aperta
+html.contact-open {
+	overflow: hidden;
+}
+
+.contact-modal {
+	width: min(66rem, 100% - 2rem);
+	max-width: none;
+	max-height: calc(100dvh - 2rem);
+	margin: 1rem auto auto;
+	padding: 0;
+	overflow-y: auto;
+	border: 1px solid var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+
+	@media (min-width: 768px) {
+		max-height: calc(100dvh - 6rem);
+		margin-block: 3rem auto;
+	}
+
+	// Overlay: nero al 60% come nel design
+	&::backdrop {
+		background: rgb(0 0 0 / 60%);
+	}
+
+	// Intestazione: titolo a sinistra, "Chiudi" a destra
+	&__bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.6rem;
+		padding: 1.6rem 2rem;
+		border-bottom: var(--line);
+
+		@media (min-width: 768px) {
+			padding-inline: 3.2rem;
+		}
+	}
+
+	&__heading {
+		@include t.label;
+		margin: 0;
+		font-family: var(--wp--preset--font-family--sans);
+		font-weight: 500;
+	}
+
+	&__close {
+		@include t.label;
+		padding: 1rem 1.4rem;
+		border: 1px solid var(--wp--preset--color--ink);
+		background: transparent;
+		color: var(--wp--preset--color--ink);
+		cursor: pointer;
+		transition: background-color var(--wp--custom--transition, 150ms ease), color var(--wp--custom--transition, 150ms ease);
+
+		&:hover {
+			background: var(--wp--preset--color--ink);
+			color: var(--wp--preset--color--paper);
+		}
+	}
+
+	// Fascia colorata con famiglia, codice e titolo (solo prodotto, materiale, settore)
+	&__band {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		padding: 2.4rem 2rem 3.2rem;
+		border-bottom: var(--line);
+		background: var(--wp--preset--color--middle-blue);
+
+		@media (min-width: 768px) {
+			padding-inline: 3.2rem;
+		}
+
+		// Senza questa regola display:flex annulla l'attributo hidden
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__meta {
+		@include t.label;
+		display: flex;
+		justify-content: space-between;
+		gap: 1.6rem;
+		padding-bottom: 1.2rem;
+		border-bottom: var(--line);
+	}
+
+	&__title {
+		@include t.h2;
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	&__body,
+	&__done {
+		padding: 2.4rem 2rem 3.2rem;
+
+		@media (min-width: 768px) {
+			padding: 3.2rem;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	// Conferma dopo l'invio
+	&__done {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 3.2rem;
+	}
+
+	&__done-text {
+		@include t.body-l;
+		margin: 0;
+	}
+}

@@ -5,11 +5,13 @@
 
 import '../scss/main.scss'
 import { initGalleries } from './components/gallery'
+import { initContactModal } from './components/contact-modal'
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavToggle()
   initScrollHeader()
   initGalleries()
+  initContactModal()
 })
 
 // -- Navigazione --------------------------------------------------------------

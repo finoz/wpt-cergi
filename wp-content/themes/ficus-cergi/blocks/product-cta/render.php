@@ -24,7 +24,11 @@ $text = (string) apply_filters( 'cergi_product_cta_text', $text, $post_id );
 	<h2 class="product-cta__title">Le tue misure,<br> le tue quantità</h2>
 	<p class="product-cta__text"><?php echo esc_html( $text ); ?></p>
 	<hr class="product-cta__rule">
-	<a class="wp-element-button product-cta__button" href="<?php echo esc_url( cergi_contact_url( 'Richiesta info - ' . get_the_title( $post_id ) ) ); ?>">
-		<?php esc_html_e( 'Parlaci del tuo progetto', 'ficus-cergi' ); ?>
-	</a>
+	<?php
+	echo cergi_contact_cta_html( [
+		'label'   => __( 'Parlaci del tuo progetto', 'ficus-cergi' ),
+		'post_id' => $post_id,
+		'class'   => 'wp-element-button product-cta__button',
+	] );
+	?>
 </section>
