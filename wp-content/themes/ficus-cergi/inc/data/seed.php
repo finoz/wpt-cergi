@@ -6,8 +6,9 @@
  * leggendo inc/data/seed/cergi.json. Le relazioni (prodotto -> settori e materiali) sono
  * risolte per slug, quindi funzionano su qualsiasi database.
  *
- * - Esiste solo in locale (WP_ENVIRONMENT_TYPE = local, impostato da docker-compose): su UAT e in
- *   produzione non c'e, cosi non puo sovrascrivere i contenuti inseriti dal cliente.
+ * - Esiste solo in locale e in staging (WP_ENVIRONMENT_TYPE = local, impostato da docker-compose;
+ *   staging si imposta in wp-config.php della UAT): in produzione non c'e, cosi non puo
+ *   sovrascrivere i contenuti inseriti dal cliente.
  * - Si puo rilanciare: i contenuti gia presenti non vengono toccati, a meno di spuntare
  *   "Aggiorna". Il menu non viene mai sovrascritto; dei termini si aggiorna solo la descrizione.
  * - I testi sono segnaposto: il cliente fornisce quelli veri. Nessuna immagine.
@@ -15,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-if ( wp_get_environment_type() !== 'local' ) return;
+if ( ! in_array( wp_get_environment_type(), [ 'local', 'staging' ], true ) ) return;
 
 add_action( 'admin_menu', function () {
 	add_management_page(

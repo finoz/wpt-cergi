@@ -2,6 +2,7 @@
 
 // Fascia scura a tutta larghezza (Figma: fondo ink, testo bianco). Serve al logo bianco.
 footer.wp-block-template-part {
+	margin-top: var(--space-l);
 	background: var(--wp--preset--color--ink);
 	color: var(--wp--preset--color--paper);
 }
